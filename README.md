@@ -29,7 +29,7 @@ Physical print testing on a `0.40 mm` FDM nozzle confirmed highly consistent shr
 | :--- | :--- | :--- | :--- |
 | **Pin & Female Socket** | **4-notch pin (`R = 1.15`, `Ø2.30 mm`) in 1-notch socket (`R = 1.40`, `Ø2.80 mm`)** | `0.25 mm` radial (`+0.50 mm` dia.) | Snug, zero-wobble slip-fit; `R = 1.35 mm` collar stays `< Ø2.75 mm` M2.5 PCB hole |
 | **Option A Rabbet Seam** | **4-notch Base lip (`1.95 mm`) in `2.10 mm` Lid pocket** | `0.15 mm` per wall | Positive shell interlock with `0.80 mm × 45°` top mating chamfer |
-| **VESA 100×100 M4 U-Slot** | **1-notch slot (`4.30 mm` / `R = 2.15 mm`)** | `0.15 mm` per flank over M4 (`Ø4.00 mm`) | Dual-ear `100.00 mm` jig fits cleanly; use `M4 × 12–14 mm` screws for `3.00 mm` ear |
+| **VESA 100×100 M4 U-Slot** | **1-notch slot (`4.30 mm` / `R = 2.15 mm`)** | `0.15 mm` per flank over M4 (`Ø4.00 mm`) | Dual-ear `100.00 mm` jig physically verified on BenQ PD2720U + Ergotron plate with `M4 × 12–14 mm` socket-head cap screws |
 | **Through-Floor Snap-In Feet** | **Bay 1 (`Ø5.20 mm` through-hole) + Rigid Split-Prong Clip** | `0.25 mm` radial (`Ø4.70` neck, `1.10 mm` kerf) | Zero mid-air bridging; clean tool-free snap retention in both rigid & 95A TPU |
 
 ---
@@ -91,7 +91,7 @@ The v2 feet kit tests **3 genuinely support-free pocket geometries** with zero m
 ![VESA 100x100 M4 Screw Test Kit](renders/render_05_vesa_screw_test_kit.png)
 
 - **`VESA_M4_Slot_Width_Gauge.stl`:** Tests M4 shank drop-in across **1 notch (`4.30 mm` / `R = 2.15 mm` — print-verified good fit)**, **2 notches (`4.60 mm`)**, and **3 notches (`5.00 mm`)**, with `15.0 mm` step-out walls (`0.25 mm` radial clearance to `Ø11.50 mm` thumbscrew heads).
-- **`VESA_100mm_Dual_Ear_Fit_Jig.stl`:** Print-verified to seat cleanly on the BenQ PD2720U `100.00 mm` VESA mount. **Hardware note:** Because the printed ear flange is `3.00 mm` thick (on top of the monitor arm bracket), longer M4 screws (e.g., `M4 × 12 mm` or `M4 × 14 mm`) are recommended instead of short stock thumbscrews.
+- **`VESA_100mm_Dual_Ear_Fit_Jig.stl`:** **Physically verified on a BenQ PD2720U + Ergotron VESA 100×100 plate** — exact `100.00 mm` vertical alignment, clean clearance inside the tapered VESA recess edge, `15.0 mm` step-out exiting proud of the rear casing, and full screw-head clearance past the spine wall and `45°` lower gusset. **Hardware note:** Because the printed ear flange is `3.00 mm` thick (on top of the monitor arm bracket), use longer M4 socket-head cap screws (`M4 × 12–14 mm`, DIN 912 / ISO 4762) instead of short stock thumbscrews.
 
 ---
 
