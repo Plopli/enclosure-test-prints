@@ -26,32 +26,32 @@ def main() -> int:
     out_dir = proj / "renders"
     out_dir.mkdir(parents=True, exist_ok=True)
     try:
-        # 1. Existing Test Prints #1a & #1b
+        # 1. Existing Test Prints #1a & #1b (v2 extended 1.00..1.25 mm pin radii)
         ok1 = render_views._render_scene(
             doc,
             [
                 ("Pin_Socket_Fit_Test_Coupon", 0.0, 0.0, 0.0, "#16a085", 0.96),
-                ("Example_Test_Set_Single_Stack", 54.0, 2.0, 0.0, "#2980b9", 0.96),
+                ("Example_Test_Set_Single_Stack", 56.0, 2.0, 0.0, "#2980b9", 0.96),
             ],
             out_dir / "render_01_pin_socket_and_stack.png",
-            "Existing Test Prints #1: Pin/Socket Fit Coupon & Single-Stack Test Set",
+            "Pin/Socket Fit Coupon v2 (Dia 2.80-3.20 Bores + 2.00-2.50 Pins) & Single-Stack Test Set",
             elev=32,
             azim=-60,
             figsize=(13, 8),
         )
 
-        # 2. Existing Test Print #2
+        # 2. Existing Test Print #2 (v2 5-step rabbet + 6-pin strip)
         ok2 = render_views._render_scene(
             doc,
             [("Combined_Enclosure_Fit_Test_Coupon", 0.0, 0.0, 0.0, "#16a085", 0.96)],
             out_dir / "render_02_combined_enclosure_coupon.png",
-            "Existing Test Print #2: Combined Rabbet + Pin/Socket + Y- Dovetail Coupon",
+            "Combined Coupon v2: 5-Step Rabbet (1.75..2.10 mm) + 6-Pin Strip + Y- Dovetail",
             elev=34,
             azim=-58,
             figsize=(12, 9),
         )
 
-        # 3. NEW Feet Test Kit (pocket block flipped upside-down to show pockets + chamfers)
+        # 3. NEW 3-Design Feet Test Kit (pocket block flipped upside-down to show pockets)
         block_flip = doc.getObject("Feet_Pocket_Test_Block").Shape.copy()
         block_flip.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), 180.0)
         block_flip.translate(FreeCAD.Vector(0.0, 22.0, 4.80))
@@ -62,22 +62,23 @@ def main() -> int:
             doc,
             [
                 ("Render_Feet_Block_Flipped", 0.0, 0.0, 0.0, "#2980b9", 0.95),
-                ("Feet_Test_TPU_95A", 8.0, 32.0, 0.0, "#16a085", 0.96),
-                ("Feet_Test_Rigid_PLA_PETG_ABS", 8.0, 48.0, 0.0, "#d35400", 0.96),
+                ("Feet_Test_TPU_95A", 11.0, 33.0, 0.0, "#16a085", 0.96),
+                ("Feet_Test_Rigid_PLA_PETG_ABS", 11.0, 50.0, 0.0, "#d35400", 0.96),
             ],
             out_dir / "render_03_feet_test_kit.png",
-            "NEW Feet Test Kit: 3-Pocket Floor Block (Flipped) + 95A TPU (Teal) + Rigid PLA/PETG/ABS (Orange)",
+            "Support-Free 3-Design Feet Kit: 3-Bay Block (Flipped) + 95A TPU (Teal) + Rigid (Orange)",
             elev=36,
             azim=-65,
             figsize=(13, 9),
         )
 
-        # 4. Cross-section cutaway at Y = 11.0 showing seated Rigid Split-Peg (Pocket 1) & TPU Nominal (Pocket 2)
-        cut_box = Part.makeBox(34.0, 14.0, 12.0, FreeCAD.Vector(2.5, 11.0, -4.0))
+        # 4. Cross-section cutaway at Y = 11.0 across all 3 bays
+        cut_box = Part.makeBox(56.0, 14.0, 16.0, FreeCAD.Vector(0.0, 11.0, -4.0))
         for src, dst in [
             ("Feet_Pocket_Test_Block", "Detail_Feet_Block"),
-            ("Foot_Rigid_Split_Pocket1_Docked", "Detail_Rigid_Split"),
-            ("Foot_TPU_Nominal_Docked", "Detail_TPU_Nominal"),
+            ("Foot_Rigid_Bay1_Docked", "Detail_Bay1_Rigid"),
+            ("Foot_TPU_Bay2_Docked", "Detail_Bay2_TPU"),
+            ("Foot_TPU_Bay3_Docked", "Detail_Bay3_TPU"),
         ]:
             shp = doc.getObject(src).Shape.common(cut_box)
             doc.addObject("Part::Feature", dst).Shape = shp
@@ -86,14 +87,15 @@ def main() -> int:
         ok4 = render_views._render_scene(
             doc,
             [
-                ("Detail_Feet_Block", 0.0, 0.0, 0.0, "#2980b9", 0.72),
-                ("Detail_Rigid_Split", 0.0, 0.0, 0.0, "#d35400", 0.98),
-                ("Detail_TPU_Nominal", 0.0, 0.0, 0.0, "#16a085", 0.98),
+                ("Detail_Feet_Block", 0.0, 0.0, 0.0, "#2980b9", 0.70),
+                ("Detail_Bay1_Rigid", 0.0, 0.0, 0.0, "#d35400", 0.98),
+                ("Detail_Bay2_TPU", 0.0, 0.0, 0.0, "#16a085", 0.98),
+                ("Detail_Bay3_TPU", 0.0, 0.0, 0.0, "#f39c12", 0.98),
             ],
             out_dir / "render_04_feet_seated_cutaway.png",
-            "Feet Cutaway (Y = 11.0 mm): Pocket 1 Rigid Split-Peg vs Pocket 2 Chamfered 95A TPU",
-            elev=14,
-            azim=-82,
+            "Feet Cutaway (Y = 11.0 mm): Bay 1 Split Snap-Clip | Bay 2 Taper Dovetail | Bay 3 Flat Cup",
+            elev=16,
+            azim=-80,
             figsize=(13, 7),
         )
 

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Parametric FreeCAD generator for the standalone Enclosure_Test_Prints library.
+"""Parametric FreeCAD generator for the standalone Enclosure_Test_Prints library (v2).
 
-Consolidates the 2 existing enclosure fit-test coupons and adds dedicated test prints for:
-- Snap-in enclosure feet (pocket test block + 95A TPU feet + rigid PLA/PETG/ABS/ASA feet,
-  including a tool-free split-peg flex variant and corrected 0.80 mm peg height).
-- BenQ / VESA 100x100 M4 adapter mount screw fitting (3-slot M4 width gauge + 100 mm dual-ear jig).
+Consolidates the 2 existing enclosure fit-test coupons and adds print-calibrated test prints for:
+- Extended pin/socket coupon: Dia 2.80/3.00/3.20 mm bores + Dia 2.00/2.10/2.20/2.30/2.40/2.50 mm pins.
+- 5-step Option A rabbet coupon: 1.85 / 1.80 / 1.75 / 1.95 / 2.10 mm lips (0.25..0.00 mm clearance).
+- Support-free 3-design snap-in feet test kit (Bay 1 Through-Floor Snap-Hole, Bay 2 Tapered
+  Dovetail Cup, Bay 3 Flat Cup / Silicone Bumper Seat) for both 95A TPU and rigid PLA/PETG/ABS.
+- BenQ / VESA 100x100 M4 adapter screw fitting (4.30/4.60/5.00 mm width gauge + 100 mm dual-ear jig).
 """
 
 from __future__ import annotations
 
 import json
-import math
 import os
 import sys
 from pathlib import Path
@@ -41,7 +42,6 @@ from enclosure_primitives import (  # noqa: E402
     make_locking_plug,
     make_pin_socket_test_coupon,
     make_stacking_standoff,
-    make_tpu_foot_and_cutter,
 )
 
 # ---------------------------------------------------------------------------
@@ -68,7 +68,10 @@ PIN_ENGAGE = DEFAULT_PIN_ENGAGE             # 4.20 mm
 PLUG_CAP_R = 2.80
 PLUG_CAP_H = 2.00
 
-# Option A Rabbet & Y- Dovetail Constants (from RPi5 Monitor-Mount coupon)
+EXTENDED_BORE_RADII = (1.40, 1.50, 1.60)
+EXTENDED_PIN_RADII = (1.00, 1.05, 1.10, 1.15, 1.20, 1.25)
+
+# Option A Rabbet & Y- Dovetail Constants
 RABBET_LIP_H = 2.50
 RABBET_LIP_CHAMFER = 0.80
 RABBET_AXIAL_CLR = 0.40
@@ -78,21 +81,19 @@ DT_DX = 5.00
 DT_W_IN = 8.00
 DT_W_OUT = 12.00
 
-# Feet Test Kit Constants
+# Support-Free 3-Design Feet Test Kit Constants
 FOOT_BLOCK_L = 56.00
 FOOT_BLOCK_W = 22.00
 FOOT_BLOCK_H = 4.80
 FOOT_POCKET_Y = 11.00
 FOOT_POCKET_XS = [11.00, 28.00, 45.00]
-FOOT_PAD_H = 3.00
-FOOT_PEG_H = 0.80               # Strictly < 0.90 mm peg bore above 1.00 mm cup!
-FOOT_SEATED_DZ = -2.02          # Leaves 0.02 mm axial clearance under cup ceiling & 0.12 mm under peg bore
+FOOT_BAY1_DZ = -2.52            # Through-floor pad (2.50 mm) leaves 0.02 mm below Z=0.00
+FOOT_CUP_DZ = -2.02             # Cup bays (2.00 mm lower pad) leave 0.02 mm below Z=0.00
 
 # VESA M4 Adapter Screw Test Constants
 VESA_TH = 3.00
 VESA_PITCH_Z = 100.00
-VESA_SLOT_CANONICAL_W = 4.60
-VESA_SLOT_DEPTH = 6.00
+VESA_SLOT_CANONICAL_W = 4.30    # Print-verified 0.15 mm per flank over M4 (Dia 4.00 mm)
 VESA_M4_SHANK_R = 2.00          # Dia 4.00 mm M4 screw shank
 VESA_M4_HEAD_R = 5.75           # Dia 11.50 mm thumbscrew head
 
@@ -102,7 +103,7 @@ def make_box(x0: float, x1: float, y0: float, y1: float, z0: float, z1: float) -
 
 
 # ---------------------------------------------------------------------------
-# 1. Existing Test Prints (#1a, #1b, #2)
+# 1. Existing Test Prints (#1a, #1b, #2 — Updated with v2 Pin & Rabbet Ranges)
 # ---------------------------------------------------------------------------
 def build_example_test_stack_plate() -> Part.Shape:
     """Exact replica of Example_Test_Set_Single_Stack from RPi5_P33_WittyPi5_Enclosure."""
@@ -193,18 +194,22 @@ def _make_dovetail_male_prism(
 
 
 def build_combined_fit_test_coupon() -> Part.Shape:
-    """Exact replica of Fit_Test_Coupon from RPi5_P33_MonitorMount_Enclosure."""
-    seg_w = 18.00
+    """Combined Fit_Test_Coupon v2:
+    - 5-step Option A rabbet bar (1.85 / 1.80 / 1.75 / 1.95 / 2.10 mm lips, 1..5 notches) + Lid gauge
+    - Extended Pin/Socket strip (Dia 2.80/3.00/3.20 bores + Dia 2.00..2.50 mm pins, 1..6 notches)
+    - 15 mm tall Y- dovetail wing + male rail dock stub.
+    """
+    seg_w = 14.00
+    lip_ths = (1.85, 1.80, 1.75, 1.95, 2.10)  # 0.25, 0.30, 0.35, 0.15, 0.00 mm nominal clr
     base_floor_h = 2.40
     bar_corbel_h = 1.60
     bar_z_part = base_floor_h + bar_corbel_h
     bar_lip_h = RABBET_LIP_H
 
-    bar_parts = [make_box(0.0, 3.0 * seg_w, -4.40, 0.40, 0.0, base_floor_h - 0.05)]
-    for idx, clr in enumerate((0.25, 0.30, 0.35)):
-        lip_th = WALL_TH + 1.60 - RABBET_SKIRT_TH - clr
+    bar_parts = [make_box(0.0, len(lip_ths) * seg_w, -4.40, 0.40, 0.0, base_floor_h - 0.05)]
+    for idx, lip_th in enumerate(lip_ths):
         x0 = idx * seg_w + (0.20 if idx > 0 else 0.0)
-        x1 = (idx + 1) * seg_w - (0.20 if idx < 2 else 0.0)
+        x1 = (idx + 1) * seg_w - (0.20 if idx < len(lip_ths) - 1 else 0.0)
         pts = [
             FreeCAD.Vector(0.0, -4.50, 0.0),
             FreeCAD.Vector(0.0, 0.50, 0.0),
@@ -225,14 +230,14 @@ def build_combined_fit_test_coupon() -> Part.Shape:
     rabbet_bar = bar_parts[0]
     for p in bar_parts[1:]:
         rabbet_bar = rabbet_bar.fuse(p)
-    for idx in range(3):
+    for idx in range(len(lip_ths)):
         cx = (idx + 0.5) * seg_w
         for n in range(idx + 1):
-            nx = cx + (n - idx * 0.5) * 2.2 - 0.5
-            rabbet_bar = rabbet_bar.cut(make_box(nx, nx + 1.0, -4.8, -3.7, -0.1, 1.5))
+            nx = cx + (n - idx * 0.5) * 1.8 - 0.45
+            rabbet_bar = rabbet_bar.cut(make_box(nx, nx + 0.90, -4.8, -3.7, -0.1, 1.5))
     rabbet_bar.translate(FreeCAD.Vector(0.0, 35.00, 0.0))
 
-    gauge_w = 16.00
+    gauge_w = 12.00
     gauge_roof = 2.40
     gauge_cavity_h = 3.60
     gauge_skirt_h = RABBET_LIP_H + RABBET_AXIAL_CLR
@@ -248,11 +253,11 @@ def build_combined_fit_test_coupon() -> Part.Shape:
     ]
     g_pts.append(g_pts[0])
     gauge = Part.Face(Part.makePolygon(g_pts)).extrude(FreeCAD.Vector(gauge_w, 0.0, 0.0))
-    gauge.translate(FreeCAD.Vector(60.00, 28.00, 0.0))
+    gauge.translate(FreeCAD.Vector(74.00, 28.00, 0.0))
 
     pin_sock = make_pin_socket_test_coupon(
-        bore_radii=(1.40, 1.50, 1.60),
-        pin_radii=(1.00, 1.05),
+        bore_radii=EXTENDED_BORE_RADII,
+        pin_radii=EXTENDED_PIN_RADII,
         sock_depth=SOCK_DEPTH,
         pin_total_h=PI5_PCB_TH + PIN_ENGAGE,
     )
@@ -279,44 +284,40 @@ def build_combined_fit_test_coupon() -> Part.Shape:
 
 
 # ---------------------------------------------------------------------------
-# 2. NEW Test Print #3: Snap-In Feet Test Kit (Pocket Block + TPU + Rigid)
+# 2. NEW Support-Free 3-Design Feet Test Kit (Zero Floating Mid-Air Loops)
 # ---------------------------------------------------------------------------
 def build_feet_pocket_test_block() -> Part.Shape:
-    """Build 3-pocket 2.40 mm Base floor coupon printed bottom-down for realistic bridging & skin."""
+    """Build 3-design 2.40 mm Base floor coupon with zero mid-air stepped circular overhangs."""
     z_axis = FreeCAD.Vector(0, 0, 1)
     block = make_box(0.0, FOOT_BLOCK_L, 0.0, FOOT_BLOCK_W, 0.0, FOOT_BLOCK_H)
-    # Top recess leaves an exact 2.40 mm solid floor surrounded by a 3.00 mm stiffening rim
     top_recess = make_box(3.0, FOOT_BLOCK_L - 3.0, 3.0, FOOT_BLOCK_W - 3.0, FLOOR_TH, FOOT_BLOCK_H + 0.5)
     block = block.cut(top_recess)
 
-    pocket_specs = [
-        # (cx, cup_r, peg_hole_r, entry_chamfer)
-        (FOOT_POCKET_XS[0], 5.20, 2.20, 0.00),  # 1 notch: Canonical primitive pocket
-        (FOOT_POCKET_XS[1], 5.20, 2.20, 0.40),  # 2 notches: Canonical + 0.40 mm entry chamfer
-        (FOOT_POCKET_XS[2], 5.40, 2.40, 0.40),  # 3 notches: Relaxed pocket + 0.40 mm entry chamfer
-    ]
-    for idx, (cx, cup_r, peg_r, chamfer) in enumerate(pocket_specs):
-        cutter, _ = make_tpu_foot_and_cutter(
-            cx,
-            FOOT_POCKET_Y,
-            0.0,
-            floor_th=FLOOR_TH,
-            cup_r=cup_r,
-            cup_depth=1.00,
-            peg_hole_r=peg_r,
-            peg_hole_depth=2.00,
-        )
-        if chamfer > 0:
-            ch_cone = Part.makeCone(
-                cup_r + chamfer, cup_r, chamfer, FreeCAD.Vector(cx, FOOT_POCKET_Y, 0.0), z_axis
-            )
-            ch_under = Part.makeCylinder(
-                cup_r + chamfer, 0.10, FreeCAD.Vector(cx, FOOT_POCKET_Y, -0.10), z_axis
-            )
-            cutter = cutter.fuse(ch_cone).fuse(ch_under)
-        block = block.cut(cutter)
+    # Bay 1 (X = 11.0, 1 notch): Clean vertical Dia 5.20 mm through-floor snap-hole + chamfers
+    cx1 = FOOT_POCKET_XS[0]
+    b1_bore = Part.makeCylinder(2.60, 2.60, FreeCAD.Vector(cx1, FOOT_POCKET_Y, -0.10), z_axis)
+    b1_bot_ch = Part.makeCone(3.00, 2.60, 0.40, FreeCAD.Vector(cx1, FOOT_POCKET_Y, 0.00), z_axis)
+    b1_bot_under = Part.makeCylinder(3.00, 0.10, FreeCAD.Vector(cx1, FOOT_POCKET_Y, -0.10), z_axis)
+    b1_top_ch = Part.makeCone(2.60, 2.90, 0.30, FreeCAD.Vector(cx1, FOOT_POCKET_Y, 2.10), z_axis)
+    b1_top_over = Part.makeCylinder(2.90, 0.10, FreeCAD.Vector(cx1, FOOT_POCKET_Y, 2.40), z_axis)
+    bay1_cutter = b1_bore.fuse(b1_bot_ch).fuse(b1_bot_under).fuse(b1_top_ch).fuse(b1_top_over)
+    block = block.cut(bay1_cutter)
 
-        # 1, 2, or 3 identification notches along the front top rim (strictly above Z = 2.40)
+    # Bay 2 (X = 28.0, 2 notches): Single-depth tapered dovetail cup (R 4.80 -> 5.40, Z 0..1.50)
+    cx2 = FOOT_POCKET_XS[1]
+    b2_cone = Part.makeCone(4.80, 5.40, 1.50, FreeCAD.Vector(cx2, FOOT_POCKET_Y, 0.00), z_axis)
+    b2_under = Part.makeCylinder(4.80, 0.10, FreeCAD.Vector(cx2, FOOT_POCKET_Y, -0.10), z_axis)
+    block = block.cut(b2_cone.fuse(b2_under))
+
+    # Bay 3 (X = 45.0, 3 notches): Single-depth flat cup (Dia 10.40 x 1.40 mm) + 0.40 mm entry chamfer
+    cx3 = FOOT_POCKET_XS[2]
+    b3_cup = Part.makeCylinder(5.20, 1.50, FreeCAD.Vector(cx3, FOOT_POCKET_Y, -0.10), z_axis)
+    b3_ch = Part.makeCone(5.60, 5.20, 0.40, FreeCAD.Vector(cx3, FOOT_POCKET_Y, 0.00), z_axis)
+    b3_under = Part.makeCylinder(5.60, 0.10, FreeCAD.Vector(cx3, FOOT_POCKET_Y, -0.10), z_axis)
+    block = block.cut(b3_cup.fuse(b3_ch).fuse(b3_under))
+
+    # 1, 2, 3 identification notches along front top rim (strictly above Z = 2.40)
+    for idx, cx in enumerate(FOOT_POCKET_XS):
         for n in range(idx + 1):
             nx = cx + (n - idx * 0.5) * 2.2 - 0.5
             block = block.cut(make_box(nx, nx + 1.0, -0.2, 1.4, 2.8, FOOT_BLOCK_H + 0.2))
@@ -324,62 +325,89 @@ def build_feet_pocket_test_block() -> Part.Shape:
     return block
 
 
-def make_calibrated_foot(
-    pad_r: float,
-    peg_r: float,
-    pad_chamfer: float,
-    notch_count: int,
-    split_slot: bool = False,
-) -> Part.Shape:
-    """Build one calibrated snap-in foot (3.00 mm pad + 0.80 mm peg seated inside 0.90 mm bore)."""
+def _cut_foot_rim_notches(foot: Part.Shape, pad_r: float, notch_count: int) -> Part.Shape:
+    """Cut 1..N crisp radial identification ticks on the -Y bottom outer rim (Z = 0..1.00 mm)."""
     z_axis = FreeCAD.Vector(0, 0, 1)
-    cyl_h = FOOT_PAD_H - pad_chamfer
-    pad_cyl = Part.makeCylinder(pad_r, cyl_h, FreeCAD.Vector(0.0, 0.0, 0.0), z_axis)
-    pad_top = Part.makeCone(
-        pad_r, pad_r - pad_chamfer, pad_chamfer, FreeCAD.Vector(0.0, 0.0, cyl_h), z_axis
-    )
-    pad = pad_cyl.fuse(pad_top)
-
-    # 0.80 mm peg above pad (0.45 mm straight + 0.35 mm tapered tip; overlaps pad 0.10 mm for clean fuse)
-    peg_cyl = Part.makeCylinder(peg_r, 0.55, FreeCAD.Vector(0.0, 0.0, FOOT_PAD_H - 0.10), z_axis)
-    peg_tip = Part.makeCone(
-        peg_r,
-        peg_r - 0.35,
-        0.35,
-        FreeCAD.Vector(0.0, 0.0, FOOT_PAD_H + 0.45),
-        z_axis,
-    )
-    foot = pad.fuse(peg_cyl).fuse(peg_tip)
-
-    if split_slot:
-        # 0.80 mm central kerf strictly inside pad diameter, extending 1.20 mm into pad for flex prongs
-        slot_span_y = peg_r + 0.30
-        flex_slot = make_box(-0.40, 0.40, -slot_span_y, slot_span_y, 1.80, FOOT_PAD_H + FOOT_PEG_H + 0.20)
-        foot = foot.cut(flex_slot)
-
-    # Radial identification ticks on the -Y bottom outer rim (Z = 0..1.00 mm, well below cup seating)
     for n in range(notch_count):
         ang_deg = (n - (notch_count - 1) * 0.5) * 16.0
         tick = make_box(-0.40, 0.40, -pad_r - 0.50, -pad_r + 0.80, -0.10, 1.00)
         tick.rotate(FreeCAD.Vector(0.0, 0.0, 0.0), z_axis, ang_deg)
         foot = foot.cut(tick)
-
     return foot
 
 
+def _make_through_snap_foot(
+    neck_r: float,
+    barb_r: float,
+    barb_top_z: float,
+    notch_count: int,
+    split_kerf: float = 0.0,
+) -> Part.Shape:
+    """Build Bay-1 through-floor barbed snap foot (solid TPU stud or split-prong rigid clip)."""
+    z_axis = FreeCAD.Vector(0, 0, 1)
+    pad = Part.makeCylinder(5.00, 2.50, FreeCAD.Vector(0.0, 0.0, 0.0), z_axis)
+    neck = Part.makeCylinder(neck_r, 2.55, FreeCAD.Vector(0.0, 0.0, 2.40), z_axis)
+    barb_cone = Part.makeCone(neck_r, barb_r, barb_top_z - 4.95, FreeCAD.Vector(0.0, 0.0, 4.95), z_axis)
+    tip_cone = Part.makeCone(barb_r, 1.60, 6.45 - barb_top_z, FreeCAD.Vector(0.0, 0.0, barb_top_z), z_axis)
+    foot = pad.fuse(neck).fuse(barb_cone).fuse(tip_cone)
+
+    if split_kerf > 0:
+        half_k = split_kerf / 2.0
+        kerf_cut = make_box(-half_k, half_k, -3.20, 3.20, 1.50, 6.60)
+        foot = foot.cut(kerf_cut)
+
+    return _cut_foot_rim_notches(foot, 5.00, notch_count)
+
+
+def _make_taper_dovetail_foot(
+    taper_r0: float,
+    taper_r1: float,
+    tip_r: float,
+    notch_count: int,
+    cross_kerf: float = 0.0,
+) -> Part.Shape:
+    """Build Bay-2 tapered dovetail snap plug (solid TPU or 4-petal split-collar rigid)."""
+    z_axis = FreeCAD.Vector(0, 0, 1)
+    pad = Part.makeCylinder(5.00, 2.00, FreeCAD.Vector(0.0, 0.0, 0.0), z_axis)
+    collar = Part.makeCylinder(taper_r0, 0.10, FreeCAD.Vector(0.0, 0.0, 1.90), z_axis)
+    taper = Part.makeCone(taper_r0, taper_r1, 1.00, FreeCAD.Vector(0.0, 0.0, 2.00), z_axis)
+    lead_in = Part.makeCone(taper_r1, tip_r, 0.40, FreeCAD.Vector(0.0, 0.0, 3.00), z_axis)
+    foot = pad.fuse(collar).fuse(taper).fuse(lead_in)
+
+    if cross_kerf > 0:
+        half_k = cross_kerf / 2.0
+        kerf_x = make_box(-half_k, half_k, -5.20, 5.20, 1.40, 3.60)
+        kerf_y = make_box(-5.20, 5.20, -half_k, half_k, 1.40, 3.60)
+        foot = foot.cut(kerf_x).cut(kerf_y)
+
+    return _cut_foot_rim_notches(foot, 5.00, notch_count)
+
+
+def _make_flat_cup_foot(
+    cyl_r: float,
+    cyl_h: float,
+    chamfer: float,
+    notch_count: int,
+) -> Part.Shape:
+    """Build Bay-3 straight friction/glue plug for simple flat cup pocket."""
+    z_axis = FreeCAD.Vector(0, 0, 1)
+    body = Part.makeCylinder(cyl_r, cyl_h, FreeCAD.Vector(0.0, 0.0, 0.0), z_axis)
+    top_ch = Part.makeCone(cyl_r, cyl_r - chamfer, chamfer, FreeCAD.Vector(0.0, 0.0, cyl_h), z_axis)
+    foot = body.fuse(top_ch)
+    return _cut_foot_rim_notches(foot, cyl_r, notch_count)
+
+
 def build_tpu_feet_test_plate() -> tuple[Part.Shape, dict[str, Part.Shape]]:
-    """Build 3 marked 95A TPU snap-in feet (Tight, Nominal, Loose)."""
-    specs = [
-        ("Foot_TPU_Tight", 5.05, 2.10, 1, 0.0),
-        ("Foot_TPU_Nominal", 5.00, 2.05, 2, 14.0),
-        ("Foot_TPU_Loose", 4.925, 1.975, 3, 28.0),
-    ]
-    singles: dict[str, Part.Shape] = {}
+    """Build 3 marked 95A TPU feet matching Bay 1, Bay 2, and Bay 3."""
+    singles = {
+        "Foot_TPU_Bay1": _make_through_snap_foot(neck_r=2.40, barb_r=2.85, barb_top_z=5.45, notch_count=1),
+        "Foot_TPU_Bay2": _make_taper_dovetail_foot(taper_r0=4.60, taper_r1=5.10, tip_r=4.50, notch_count=2),
+        "Foot_TPU_Bay3": _make_flat_cup_foot(cyl_r=5.05, cyl_h=2.90, chamfer=0.40, notch_count=3),
+    }
+    offsets = [("Foot_TPU_Bay1", 0.0), ("Foot_TPU_Bay2", 15.0), ("Foot_TPU_Bay3", 30.0)]
     plate_parts = []
-    for name, pad_r, peg_r, notches, dx in specs:
-        f = make_calibrated_foot(pad_r, peg_r, pad_chamfer=0.40, notch_count=notches, split_slot=False)
-        singles[name] = f
-        fc = f.copy()
+    for name, dx in offsets:
+        fc = singles[name].copy()
         fc.translate(FreeCAD.Vector(dx, 0.0, 0.0))
         plate_parts.append(fc)
 
@@ -390,19 +418,20 @@ def build_tpu_feet_test_plate() -> tuple[Part.Shape, dict[str, Part.Shape]]:
 
 
 def build_rigid_feet_test_plate() -> tuple[Part.Shape, dict[str, Part.Shape]]:
-    """Build 4 marked rigid PLA/PETG/ABS feet (3 solid press/glue + 1 split-peg flex)."""
-    specs = [
-        ("Foot_Rigid_Snug", 4.95, 1.975, 1, False, 0.0),
-        ("Foot_Rigid_Nominal", 4.90, 1.925, 2, False, 14.0),
-        ("Foot_Rigid_Loose", 4.825, 1.85, 3, False, 28.0),
-        ("Foot_Rigid_Split", 4.90, 2.05, 4, True, 42.0),
-    ]
-    singles: dict[str, Part.Shape] = {}
+    """Build 3 marked rigid PLA/PETG/ABS/ASA feet matching Bay 1, Bay 2, and Bay 3."""
+    singles = {
+        "Foot_Rigid_Bay1": _make_through_snap_foot(
+            neck_r=2.35, barb_r=2.75, barb_top_z=5.40, notch_count=1, split_kerf=1.10
+        ),
+        "Foot_Rigid_Bay2": _make_taper_dovetail_foot(
+            taper_r0=4.55, taper_r1=4.95, tip_r=4.35, notch_count=2, cross_kerf=0.80
+        ),
+        "Foot_Rigid_Bay3": _make_flat_cup_foot(cyl_r=4.925, cyl_h=2.80, chamfer=0.50, notch_count=3),
+    }
+    offsets = [("Foot_Rigid_Bay1", 0.0), ("Foot_Rigid_Bay2", 15.0), ("Foot_Rigid_Bay3", 30.0)]
     plate_parts = []
-    for name, pad_r, peg_r, notches, split, dx in specs:
-        f = make_calibrated_foot(pad_r, peg_r, pad_chamfer=0.50, notch_count=notches, split_slot=split)
-        singles[name] = f
-        fc = f.copy()
+    for name, dx in offsets:
+        fc = singles[name].copy()
         fc.translate(FreeCAD.Vector(dx, 0.0, 0.0))
         plate_parts.append(fc)
 
@@ -413,25 +442,22 @@ def build_rigid_feet_test_plate() -> tuple[Part.Shape, dict[str, Part.Shape]]:
 
 
 # ---------------------------------------------------------------------------
-# 3. NEW Test Print #4: VESA 100x100 M4 Adapter Screw Fitting Test Kit
+# 3. VESA 100x100 M4 Adapter Screw Fitting Test Kit
 # ---------------------------------------------------------------------------
 def build_vesa_m4_slot_width_gauge() -> Part.Shape:
     """Build 3-bay M4 U-slot width gauge (4.30 / 4.60 / 5.00 mm) with 15 mm step-out walls."""
     y_axis = FreeCAD.Vector(0, 1, 0)
     gauge = make_box(0.0, 54.0, 0.0, VESA_TH, 0.0, 14.0)
 
-    # 3 perpendicular 15.00 mm step-out walls at X = 15..18, 33..36, 51..54 (6.00 mm clear of screw CL)
     wall_xs = [15.0, 33.0, 51.0]
     for idx, xw in enumerate(wall_xs):
         wall = make_box(xw, xw + VESA_TH, 0.0, 15.0, 0.0, 14.0)
         gauge = gauge.fuse(wall)
-        # 1, 2, 3 top-edge identification notches cut across the 3.0 mm wall thickness
         for k in range(idx + 1):
             yc = 8.0 + (k - idx * 0.5) * 2.5 - 0.6
             notch = make_box(xw - 0.5, xw + VESA_TH + 0.5, yc, yc + 1.2, 12.0, 14.5)
             gauge = gauge.cut(notch)
 
-    # 3 upward-opening M4 U-slots centered at X = 9.0, 27.0, 45.0, seat Z = 8.00 (6.00 mm drop)
     slot_specs = [(9.0, 4.30), (27.0, 4.60), (45.0, 5.00)]
     for cx, slot_w in slot_specs:
         r = slot_w / 2.0
@@ -444,22 +470,21 @@ def build_vesa_m4_slot_width_gauge() -> Part.Shape:
 
 def build_vesa_100mm_dual_ear_fit_jig() -> Part.Shape:
     """Build exact 1:1 100.00 mm pitch BenQ PD2720U dual-ear spine + 15 mm step-out in print pose."""
-    # Build in exact docked coordinates from RPi5_P33_MonitorMount_Enclosure
     x_plate_out = -23.50
-    x_plate_in = x_plate_out + VESA_TH      # -20.50
-    x_step_in = x_plate_out + 15.00         # -8.50
+    x_plate_in = x_plate_out + VESA_TH
+    x_step_in = x_plate_out + 15.00
 
     y_ear_min = -37.00
     y_ear_max = -19.00
     y_screw = -28.00
-    y_step_wall_min = y_ear_max - VESA_TH   # -22.00
+    y_step_wall_min = y_ear_max - VESA_TH
 
     z_top = 44.30
     z_top_screw = 36.30
-    z_top_ear_bot = z_top_screw - 6.00      # 30.30
-    z_bot_screw = z_top_screw - VESA_PITCH_Z  # -63.70
-    z_bot_ear_bot = z_bot_screw - 6.00      # -69.70
-    z_bot_ear_top = z_bot_screw + 8.00      # -55.70
+    z_top_ear_bot = z_top_screw - 6.00
+    z_bot_screw = z_top_screw - VESA_PITCH_Z
+    z_bot_ear_bot = z_bot_screw - 6.00
+    z_bot_ear_top = z_bot_screw + 8.00
 
     ear_top = make_box(x_plate_out, x_plate_in, y_ear_min, y_ear_max, z_top_ear_bot, z_top)
     ear_bot = make_box(x_plate_out, x_plate_in, y_ear_min, y_ear_max, z_bot_ear_bot, z_bot_ear_top)
@@ -495,7 +520,6 @@ def build_vesa_100mm_dual_ear_fit_jig() -> Part.Shape:
     gusset.translate(FreeCAD.Vector(x_plate_out, 0.0, 0.0))
 
     jig = ear_top.fuse(ear_bot).fuse(vert_spine).fuse(gusset)
-    # Rotate -90 deg around Y and translate so ear back face sits flat at Z = 0.00
     jig.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(0, 1, 0), -90.0)
     jig.translate(FreeCAD.Vector(z_top, -y_ear_min, -x_plate_out))
     return jig
@@ -524,26 +548,25 @@ def main() -> int:
 
     doc = FreeCAD.newDocument("Enclosure_Test_Prints")
 
-    # 1. Existing Test Prints
+    # 1. Existing Test Prints (v2 extended pin & rabbet ranges)
     pin_socket_coupon = make_pin_socket_test_coupon(
-        bore_radii=(1.40, 1.50, 1.60),
-        pin_radii=(1.00, 1.05),
+        bore_radii=EXTENDED_BORE_RADII,
+        pin_radii=EXTENDED_PIN_RADII,
         sock_depth=SOCK_DEPTH,
         pin_total_h=PI5_PCB_TH + PIN_ENGAGE,
     )
     example_stack = build_example_test_stack_plate()
     combined_coupon = build_combined_fit_test_coupon()
 
-    # 2. NEW Feet Test Kit
+    # 2. NEW Support-Free 3-Design Feet Test Kit
     feet_block = build_feet_pocket_test_block()
     tpu_feet_plate, tpu_singles = build_tpu_feet_test_plate()
     rigid_feet_plate, rigid_singles = build_rigid_feet_test_plate()
 
-    # 3. NEW VESA 100x100 M4 Screw Fitting Test Kit
+    # 3. VESA 100x100 M4 Screw Fitting Test Kit
     vesa_gauge = build_vesa_m4_slot_width_gauge()
     vesa_dual_jig = build_vesa_100mm_dual_ear_fit_jig()
 
-    # Add printable test objects & assert flatness + manifold validity
     printable_parts = [
         ("Pin_Socket_Fit_Test_Coupon", pin_socket_coupon),
         ("Example_Test_Set_Single_Stack", example_stack),
@@ -566,23 +589,24 @@ def main() -> int:
         export_stl(shp, str(stl_dir / f"{name}.stl"))
 
     # 4. Docked Verification Objects (stored in .FCStd only, not exported as STLs)
-    def _dock_foot(foot_shp: Part.Shape, pocket_x: float) -> Part.Shape:
+    def _dock_foot(foot_shp: Part.Shape, pocket_x: float, dz: float) -> Part.Shape:
         f = foot_shp.copy()
-        f.translate(FreeCAD.Vector(pocket_x, FOOT_POCKET_Y, FOOT_SEATED_DZ))
+        f.translate(FreeCAD.Vector(pocket_x, FOOT_POCKET_Y, dz))
         return f
 
     docked_feet = [
-        ("Foot_TPU_Tight_Docked", _dock_foot(tpu_singles["Foot_TPU_Tight"], FOOT_POCKET_XS[0])),
-        ("Foot_TPU_Nominal_Docked", _dock_foot(tpu_singles["Foot_TPU_Nominal"], FOOT_POCKET_XS[1])),
-        ("Foot_Rigid_Nominal_Docked", _dock_foot(rigid_singles["Foot_Rigid_Nominal"], FOOT_POCKET_XS[0])),
-        ("Foot_Rigid_Split_Docked", _dock_foot(rigid_singles["Foot_Rigid_Split"], FOOT_POCKET_XS[2])),
-        ("Foot_Rigid_Split_Pocket1_Docked", _dock_foot(rigid_singles["Foot_Rigid_Split"], FOOT_POCKET_XS[0])),
+        ("Foot_TPU_Bay1_Docked", _dock_foot(tpu_singles["Foot_TPU_Bay1"], FOOT_POCKET_XS[0], FOOT_BAY1_DZ)),
+        ("Foot_Rigid_Bay1_Docked", _dock_foot(rigid_singles["Foot_Rigid_Bay1"], FOOT_POCKET_XS[0], FOOT_BAY1_DZ)),
+        ("Foot_TPU_Bay2_Docked", _dock_foot(tpu_singles["Foot_TPU_Bay2"], FOOT_POCKET_XS[1], FOOT_CUP_DZ)),
+        ("Foot_Rigid_Bay2_Docked", _dock_foot(rigid_singles["Foot_Rigid_Bay2"], FOOT_POCKET_XS[1], FOOT_CUP_DZ)),
+        ("Foot_TPU_Bay3_Docked", _dock_foot(tpu_singles["Foot_TPU_Bay3"], FOOT_POCKET_XS[2], FOOT_CUP_DZ)),
+        ("Foot_Rigid_Bay3_Docked", _dock_foot(rigid_singles["Foot_Rigid_Bay3"], FOOT_POCKET_XS[2], FOOT_CUP_DZ)),
     ]
     for name, shp in docked_feet:
         doc.addObject("Part::Feature", name).Shape = shp
 
     m4_gauge_screw = make_m4_thumbscrew_mockup(axis="y")
-    m4_gauge_screw.translate(FreeCAD.Vector(27.0, 0.0, 8.00))
+    m4_gauge_screw.translate(FreeCAD.Vector(9.0, 0.0, 8.00))
     doc.addObject("Part::Feature", "VESA_Gauge_M4_Screw_Docked").Shape = m4_gauge_screw
 
     m4_jig_top = make_m4_thumbscrew_mockup(axis="z")
@@ -595,14 +619,12 @@ def main() -> int:
 
     doc.recompute()
 
-    # Save .FCStd LAST after all parts exist
     fcstd_path = out_dir / "Enclosure_Test_Prints.FCStd"
     doc.saveAs(str(fcstd_path))
 
     step_path = out_dir / "Enclosure_Test_Prints_Assembly.step"
     Part.export(step_objs, str(step_path))
 
-    # Write verification specs
     pairs = [[name, "Feet_Pocket_Test_Block"] for name, _ in docked_feet]
     pairs.extend([
         ["VESA_Gauge_M4_Screw_Docked", "VESA_M4_Slot_Width_Gauge"],
@@ -611,21 +633,18 @@ def main() -> int:
     ])
     (out_dir / "verify_pairs.json").write_text(json.dumps(pairs, indent=2), encoding="utf-8")
 
-    clearance_checks = [
-        ["Foot_TPU_Tight_Docked", "Feet_Pocket_Test_Block", 0.02],
-        ["Foot_TPU_Nominal_Docked", "Feet_Pocket_Test_Block", 0.02],
-        ["Foot_Rigid_Nominal_Docked", "Feet_Pocket_Test_Block", 0.02],
-        ["Foot_Rigid_Split_Docked", "Feet_Pocket_Test_Block", 0.02],
-        ["Foot_Rigid_Split_Pocket1_Docked", "Feet_Pocket_Test_Block", 0.02],
-        ["VESA_Gauge_M4_Screw_Docked", "VESA_M4_Slot_Width_Gauge", 0.24],
-        ["VESA_Jig_M4_Top_Docked", "VESA_100mm_Dual_Ear_Fit_Jig", 0.24],
-        ["VESA_Jig_M4_Bot_Docked", "VESA_100mm_Dual_Ear_Fit_Jig", 0.24],
-    ]
+    clearance_checks = [[name, "Feet_Pocket_Test_Block", 0.02] for name, _ in docked_feet]
+    clearance_checks.extend([
+        ["VESA_Gauge_M4_Screw_Docked", "VESA_M4_Slot_Width_Gauge", 0.14],
+        ["VESA_Jig_M4_Top_Docked", "VESA_100mm_Dual_Ear_Fit_Jig", 0.14],
+        ["VESA_Jig_M4_Bot_Docked", "VESA_100mm_Dual_Ear_Fit_Jig", 0.14],
+    ])
     (out_dir / "verify_clearance.json").write_text(json.dumps(clearance_checks, indent=2), encoding="utf-8")
 
+    # Verify solid top floor skin above Bay 2 (0.90 mm skin) and Bay 3 (1.00 mm skin)
     post_checks = [
-        {"shell": "Feet_Pocket_Test_Block", "x": cx, "y": FOOT_POCKET_Y, "r": 2.00, "z0": 1.92, "z1": FLOOR_TH}
-        for cx in FOOT_POCKET_XS
+        {"shell": "Feet_Pocket_Test_Block", "x": FOOT_POCKET_XS[1], "y": FOOT_POCKET_Y, "r": 4.00, "z0": 1.52, "z1": FLOOR_TH},
+        {"shell": "Feet_Pocket_Test_Block", "x": FOOT_POCKET_XS[2], "y": FOOT_POCKET_Y, "r": 4.00, "z0": 1.42, "z1": FLOOR_TH},
     ]
     (out_dir / "verify_post_integrity.json").write_text(json.dumps(post_checks, indent=2), encoding="utf-8")
 

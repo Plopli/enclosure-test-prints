@@ -1,22 +1,26 @@
 [
   [
-    "Foot_TPU_Tight_Docked",
+    "Foot_TPU_Bay1_Docked",
     "Feet_Pocket_Test_Block"
   ],
   [
-    "Foot_TPU_Nominal_Docked",
+    "Foot_Rigid_Bay1_Docked",
     "Feet_Pocket_Test_Block"
   ],
   [
-    "Foot_Rigid_Nominal_Docked",
+    "Foot_TPU_Bay2_Docked",
     "Feet_Pocket_Test_Block"
   ],
   [
-    "Foot_Rigid_Split_Docked",
+    "Foot_Rigid_Bay2_Docked",
     "Feet_Pocket_Test_Block"
   ],
   [
-    "Foot_Rigid_Split_Pocket1_Docked",
+    "Foot_TPU_Bay3_Docked",
+    "Feet_Pocket_Test_Block"
+  ],
+  [
+    "Foot_Rigid_Bay3_Docked",
     "Feet_Pocket_Test_Block"
   ],
   [
