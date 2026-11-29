@@ -1,0 +1,406 @@
+{
+  "fcstd": "Enclosure_Test_Prints.FCStd",
+  "passed": true,
+  "manifold_failures": [],
+  "collision_count": 0,
+  "collisions": [],
+  "port_failures": [],
+  "port_checks": [],
+  "flatness": {
+    "passed": true,
+    "base_zmin": null,
+    "expected_base_zmin": null,
+    "lid_zmax": null,
+    "expected_lid_zmax": null,
+    "failures": []
+  },
+  "clearance_failures": [],
+  "clearance_checks": [
+    {
+      "object_a": "Foot_TPU_Tight_Docked",
+      "object_b": "Feet_Pocket_Test_Block",
+      "min_required_mm": 0.02,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "Foot_TPU_Nominal_Docked",
+      "object_b": "Feet_Pocket_Test_Block",
+      "min_required_mm": 0.02,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "Foot_Rigid_Nominal_Docked",
+      "object_b": "Feet_Pocket_Test_Block",
+      "min_required_mm": 0.02,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "Foot_Rigid_Split_Docked",
+      "object_b": "Feet_Pocket_Test_Block",
+      "min_required_mm": 0.02,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "Foot_Rigid_Split_Pocket1_Docked",
+      "object_b": "Feet_Pocket_Test_Block",
+      "min_required_mm": 0.02,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "VESA_Gauge_M4_Screw_Docked",
+      "object_b": "VESA_M4_Slot_Width_Gauge",
+      "min_required_mm": 0.24,
+      "actual_distance_mm": 0.25,
+      "passed": true
+    },
+    {
+      "object_a": "VESA_Jig_M4_Top_Docked",
+      "object_b": "VESA_100mm_Dual_Ear_Fit_Jig",
+      "min_required_mm": 0.24,
+      "actual_distance_mm": 0.25,
+      "passed": true
+    },
+    {
+      "object_a": "VESA_Jig_M4_Bot_Docked",
+      "object_b": "VESA_100mm_Dual_Ear_Fit_Jig",
+      "min_required_mm": 0.24,
+      "actual_distance_mm": 0.25,
+      "passed": true
+    }
+  ],
+  "post_integrity_failures": [],
+  "post_integrity_checks": [
+    {
+      "shell": "Feet_Pocket_Test_Block",
+      "x": 11.0,
+      "y": 11.0,
+      "missing_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "shell": "Feet_Pocket_Test_Block",
+      "x": 28.0,
+      "y": 11.0,
+      "missing_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "shell": "Feet_Pocket_Test_Block",
+      "x": 45.0,
+      "y": 11.0,
+      "missing_volume_mm3": 0.0,
+      "passed": true
+    }
+  ],
+  "objects": [
+    {
+      "name": "Pin_Socket_Fit_Test_Coupon",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 5503.246,
+      "faces": 65,
+      "edges": 155,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 46.0,
+        "ymin": -12.8,
+        "ymax": 16.0,
+        "zmin": 0.0,
+        "zmax": 7.6,
+        "dx": 46.0,
+        "dy": 28.8,
+        "dz": 7.6
+      }
+    },
+    {
+      "name": "Example_Test_Set_Single_Stack",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1091.5211,
+      "faces": 29,
+      "edges": 47,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 36.8,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 20.7,
+        "dx": 36.8,
+        "dy": 14.0,
+        "dz": 20.7
+      }
+    },
+    {
+      "name": "Combined_Enclosure_Fit_Test_Coupon",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 10567.1649,
+      "faces": 188,
+      "edges": 476,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 76.0,
+        "ymin": -2.8,
+        "ymax": 38.0,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 76.0,
+        "dy": 40.8,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Feet_Pocket_Test_Block",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3666.1761,
+      "faces": 49,
+      "edges": 118,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 56.0,
+        "ymin": 0.0,
+        "ymax": 22.0,
+        "zmin": 0.0,
+        "zmax": 4.8,
+        "dx": 56.0,
+        "dy": 22.0,
+        "dz": 4.8
+      }
+    },
+    {
+      "name": "Feet_Test_TPU_95A",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 722.6647,
+      "faces": 45,
+      "edges": 102,
+      "bbox": {
+        "xmin": -5.05,
+        "xmax": 32.925,
+        "ymin": -5.05,
+        "ymax": 5.05,
+        "zmin": 0.0,
+        "zmax": 3.8,
+        "dx": 37.975,
+        "dy": 10.1,
+        "dz": 3.8
+      }
+    },
+    {
+      "name": "Feet_Test_Rigid_PLA_PETG_ABS",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 910.1539,
+      "faces": 78,
+      "edges": 190,
+      "bbox": {
+        "xmin": -4.95,
+        "xmax": 46.9,
+        "ymin": -4.95,
+        "ymax": 4.95,
+        "zmin": 0.0,
+        "zmax": 3.8,
+        "dx": 51.85,
+        "dy": 9.9,
+        "dz": 3.8
+      }
+    },
+    {
+      "name": "VESA_M4_Slot_Width_Gauge",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3410.436,
+      "faces": 74,
+      "edges": 184,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 54.0,
+        "ymin": 0.0,
+        "ymax": 15.0,
+        "zmin": 0.0,
+        "zmax": 14.0,
+        "dx": 54.0,
+        "dy": 15.0,
+        "dz": 14.0
+      }
+    },
+    {
+      "name": "VESA_100mm_Dual_Ear_Fit_Jig",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 6522.93,
+      "faces": 35,
+      "edges": 85,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 114.0,
+        "ymin": -0.0,
+        "ymax": 18.0,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 114.0,
+        "dy": 18.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Foot_TPU_Tight_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 247.5685,
+      "faces": 11,
+      "edges": 22,
+      "bbox": {
+        "xmin": 5.95,
+        "xmax": 16.05,
+        "ymin": 5.95,
+        "ymax": 16.05,
+        "zmin": -2.02,
+        "zmax": 1.78,
+        "dx": 10.1,
+        "dy": 10.1,
+        "dz": 3.8
+      }
+    },
+    {
+      "name": "Foot_TPU_Nominal_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 241.7197,
+      "faces": 15,
+      "edges": 34,
+      "bbox": {
+        "xmin": 23.0,
+        "xmax": 33.0,
+        "ymin": 6.0,
+        "ymax": 16.0,
+        "zmin": -2.02,
+        "zmax": 1.78,
+        "dx": 10.0,
+        "dy": 10.0,
+        "dz": 3.8
+      }
+    },
+    {
+      "name": "Foot_Rigid_Nominal_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 229.9174,
+      "faces": 15,
+      "edges": 34,
+      "bbox": {
+        "xmin": 6.1,
+        "xmax": 15.9,
+        "ymin": 6.1,
+        "ymax": 15.9,
+        "zmin": -2.02,
+        "zmax": 1.78,
+        "dx": 9.8,
+        "dy": 9.8,
+        "dz": 3.8
+      }
+    },
+    {
+      "name": "Foot_Rigid_Split_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 222.8263,
+      "faces": 33,
+      "edges": 88,
+      "bbox": {
+        "xmin": 40.1,
+        "xmax": 49.9,
+        "ymin": 6.1,
+        "ymax": 15.9,
+        "zmin": -2.02,
+        "zmax": 1.78,
+        "dx": 9.8,
+        "dy": 9.8,
+        "dz": 3.8
+      }
+    },
+    {
+      "name": "Foot_Rigid_Split_Pocket1_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 222.8263,
+      "faces": 33,
+      "edges": 88,
+      "bbox": {
+        "xmin": 6.1,
+        "xmax": 15.9,
+        "ymin": 6.1,
+        "ymax": 15.9,
+        "zmin": -2.02,
+        "zmax": 1.78,
+        "dx": 9.8,
+        "dy": 9.8,
+        "dz": 3.8
+      }
+    },
+    {
+      "name": "VESA_Gauge_M4_Screw_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 818.8169,
+      "faces": 5,
+      "edges": 6,
+      "bbox": {
+        "xmin": 21.25,
+        "xmax": 32.75,
+        "ymin": -4.0,
+        "ymax": 10.3,
+        "zmin": 2.25,
+        "zmax": 13.75,
+        "dx": 11.5,
+        "dy": 14.3,
+        "dz": 11.5
+      }
+    },
+    {
+      "name": "VESA_Jig_M4_Top_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 818.8169,
+      "faces": 5,
+      "edges": 6,
+      "bbox": {
+        "xmin": 2.25,
+        "xmax": 13.75,
+        "ymin": 3.25,
+        "ymax": 14.75,
+        "zmin": -4.0,
+        "zmax": 10.3,
+        "dx": 11.5,
+        "dy": 11.5,
+        "dz": 14.3
+      }
+    },
+    {
+      "name": "VESA_Jig_M4_Bot_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 818.8169,
+      "faces": 5,
+      "edges": 6,
+      "bbox": {
+        "xmin": 102.25,
+        "xmax": 113.75,
+        "ymin": 3.25,
+        "ymax": 14.75,
+        "zmin": -4.0,
+        "zmax": 10.3,
+        "dx": 11.5,
+        "dy": 11.5,
+        "dz": 14.3
+      }
+    }
+  ]
+}

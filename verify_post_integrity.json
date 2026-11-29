@@ -1,0 +1,26 @@
+[
+  {
+    "shell": "Feet_Pocket_Test_Block",
+    "x": 11.0,
+    "y": 11.0,
+    "r": 2.0,
+    "z0": 1.92,
+    "z1": 2.4
+  },
+  {
+    "shell": "Feet_Pocket_Test_Block",
+    "x": 28.0,
+    "y": 11.0,
+    "r": 2.0,
+    "z0": 1.92,
+    "z1": 2.4
+  },
+  {
+    "shell": "Feet_Pocket_Test_Block",
+    "x": 45.0,
+    "y": 11.0,
+    "r": 2.0,
+    "z0": 1.92,
+    "z1": 2.4
+  }
+]

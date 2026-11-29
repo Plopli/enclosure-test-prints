@@ -1,0 +1,34 @@
+[
+  [
+    "Foot_TPU_Tight_Docked",
+    "Feet_Pocket_Test_Block"
+  ],
+  [
+    "Foot_TPU_Nominal_Docked",
+    "Feet_Pocket_Test_Block"
+  ],
+  [
+    "Foot_Rigid_Nominal_Docked",
+    "Feet_Pocket_Test_Block"
+  ],
+  [
+    "Foot_Rigid_Split_Docked",
+    "Feet_Pocket_Test_Block"
+  ],
+  [
+    "Foot_Rigid_Split_Pocket1_Docked",
+    "Feet_Pocket_Test_Block"
+  ],
+  [
+    "VESA_Gauge_M4_Screw_Docked",
+    "VESA_M4_Slot_Width_Gauge"
+  ],
+  [
+    "VESA_Jig_M4_Top_Docked",
+    "VESA_100mm_Dual_Ear_Fit_Jig"
+  ],
+  [
+    "VESA_Jig_M4_Bot_Docked",
+    "VESA_100mm_Dual_Ear_Fit_Jig"
+  ]
+]

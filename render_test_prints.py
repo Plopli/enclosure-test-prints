@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Render multi-view PNGs for all test prints in Enclosure_Test_Prints.FCStd."""
+
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+import FreeCAD
+import Part
+
+for _scripts_dir in (
+    os.environ.get("FREECAD_ENCLOSURE_SCRIPTS"),
+    str(Path(__file__).resolve().parent / "scripts"),
+):
+    if _scripts_dir and Path(_scripts_dir).is_dir() and _scripts_dir not in sys.path:
+        sys.path.insert(0, _scripts_dir)
+
+import render_views  # noqa: E402
+
+
+def main() -> int:
+    proj = Path(__file__).resolve().parent
+    doc = FreeCAD.openDocument(str(proj / "Enclosure_Test_Prints.FCStd"))
+    out_dir = proj / "renders"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        # 1. Existing Test Prints #1a & #1b
+        ok1 = render_views._render_scene(
+            doc,
+            [
+                ("Pin_Socket_Fit_Test_Coupon", 0.0, 0.0, 0.0, "#16a085", 0.96),
+                ("Example_Test_Set_Single_Stack", 54.0, 2.0, 0.0, "#2980b9", 0.96),
+            ],
+            out_dir / "render_01_pin_socket_and_stack.png",
+            "Existing Test Prints #1: Pin/Socket Fit Coupon & Single-Stack Test Set",
+            elev=32,
+            azim=-60,
+            figsize=(13, 8),
+        )
+
+        # 2. Existing Test Print #2
+        ok2 = render_views._render_scene(
+            doc,
+            [("Combined_Enclosure_Fit_Test_Coupon", 0.0, 0.0, 0.0, "#16a085", 0.96)],
+            out_dir / "render_02_combined_enclosure_coupon.png",
+            "Existing Test Print #2: Combined Rabbet + Pin/Socket + Y- Dovetail Coupon",
+            elev=34,
+            azim=-58,
+            figsize=(12, 9),
+        )
+
+        # 3. NEW Feet Test Kit (pocket block flipped upside-down to show pockets + chamfers)
+        block_flip = doc.getObject("Feet_Pocket_Test_Block").Shape.copy()
+        block_flip.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), 180.0)
+        block_flip.translate(FreeCAD.Vector(0.0, 22.0, 4.80))
+        doc.addObject("Part::Feature", "Render_Feet_Block_Flipped").Shape = block_flip
+        doc.recompute()
+
+        ok3 = render_views._render_scene(
+            doc,
+            [
+                ("Render_Feet_Block_Flipped", 0.0, 0.0, 0.0, "#2980b9", 0.95),
+                ("Feet_Test_TPU_95A", 8.0, 32.0, 0.0, "#16a085", 0.96),
+                ("Feet_Test_Rigid_PLA_PETG_ABS", 8.0, 48.0, 0.0, "#d35400", 0.96),
+            ],
+            out_dir / "render_03_feet_test_kit.png",
+            "NEW Feet Test Kit: 3-Pocket Floor Block (Flipped) + 95A TPU (Teal) + Rigid PLA/PETG/ABS (Orange)",
+            elev=36,
+            azim=-65,
+            figsize=(13, 9),
+        )
+
+        # 4. Cross-section cutaway at Y = 11.0 showing seated Rigid Split-Peg (Pocket 1) & TPU Nominal (Pocket 2)
+        cut_box = Part.makeBox(34.0, 14.0, 12.0, FreeCAD.Vector(2.5, 11.0, -4.0))
+        for src, dst in [
+            ("Feet_Pocket_Test_Block", "Detail_Feet_Block"),
+            ("Foot_Rigid_Split_Pocket1_Docked", "Detail_Rigid_Split"),
+            ("Foot_TPU_Nominal_Docked", "Detail_TPU_Nominal"),
+        ]:
+            shp = doc.getObject(src).Shape.common(cut_box)
+            doc.addObject("Part::Feature", dst).Shape = shp
+        doc.recompute()
+
+        ok4 = render_views._render_scene(
+            doc,
+            [
+                ("Detail_Feet_Block", 0.0, 0.0, 0.0, "#2980b9", 0.72),
+                ("Detail_Rigid_Split", 0.0, 0.0, 0.0, "#d35400", 0.98),
+                ("Detail_TPU_Nominal", 0.0, 0.0, 0.0, "#16a085", 0.98),
+            ],
+            out_dir / "render_04_feet_seated_cutaway.png",
+            "Feet Cutaway (Y = 11.0 mm): Pocket 1 Rigid Split-Peg vs Pocket 2 Chamfered 95A TPU",
+            elev=14,
+            azim=-82,
+            figsize=(13, 7),
+        )
+
+        # 5. NEW VESA 100x100 M4 Screw Fitting Test Kit
+        ok5 = render_views._render_scene(
+            doc,
+            [
+                ("VESA_100mm_Dual_Ear_Fit_Jig", 0.0, 0.0, 0.0, "#16a085", 0.65),
+                ("VESA_Jig_M4_Top_Docked", 0.0, 0.0, 0.0, "#f39c12", 1.0),
+                ("VESA_Jig_M4_Bot_Docked", 0.0, 0.0, 0.0, "#f39c12", 1.0),
+                ("VESA_M4_Slot_Width_Gauge", 25.0, 32.0, 0.0, "#2980b9", 0.68),
+                ("VESA_Gauge_M4_Screw_Docked", 25.0, 32.0, 0.0, "#f39c12", 1.0),
+            ],
+            out_dir / "render_05_vesa_screw_test_kit.png",
+            "NEW VESA 100x100 M4 Screw Test Kit: 100 mm Dual-Ear Jig + 4.30/4.60/5.00 mm Slot Gauge",
+            elev=34,
+            azim=-54,
+            figsize=(13, 9),
+        )
+
+        print(f"Renders: r1={ok1}, r2={ok2}, r3={ok3}, r4={ok4}, r5={ok5}")
+        return 0 if all((ok1, ok2, ok3, ok4, ok5)) else 1
+    finally:
+        FreeCAD.closeDocument(doc.Name)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
