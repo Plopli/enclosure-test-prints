@@ -97,6 +97,265 @@
       "passed": true
     }
   ],
+  "step_parity_failures": [],
+  "step_parity_checks": [
+    {
+      "name": "Combined_Enclosure_Fit_Test_Coupon",
+      "stl_bytes": 929284,
+      "step_bytes": 449385,
+      "step_valid": true,
+      "step_volume_mm3": 11114.0835,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 86.0,
+        "ymin": -3.1991,
+        "ymax": 38.0,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 86.0,
+        "dy": 41.1991,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 86.0,
+        "ymin": -3.2,
+        "ymax": 38.0,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 86.0,
+        "dy": 41.2,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0009,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Example_Test_Set_Single_Stack",
+      "stl_bytes": 403484,
+      "step_bytes": 26181,
+      "step_valid": true,
+      "step_volume_mm3": 1109.5319,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 36.8,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 20.7,
+        "dx": 36.8,
+        "dy": 14.0,
+        "dz": 20.7
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 36.8,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": -0.0,
+        "zmax": 20.7,
+        "dx": 36.8,
+        "dy": 14.0,
+        "dz": 20.7
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Feet_Pocket_Test_Block",
+      "stl_bytes": 151384,
+      "step_bytes": 49595,
+      "step_valid": true,
+      "step_volume_mm3": 3679.3739,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 56.0,
+        "ymin": 0.0,
+        "ymax": 22.0,
+        "zmin": 0.0,
+        "zmax": 4.8,
+        "dx": 56.0,
+        "dy": 22.0,
+        "dz": 4.8
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 56.0,
+        "ymin": 0.0,
+        "ymax": 22.0,
+        "zmin": -0.0,
+        "zmax": 4.8,
+        "dx": 56.0,
+        "dy": 22.0,
+        "dz": 4.8
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Feet_Test_Rigid_PLA_PETG_ABS",
+      "stl_bytes": 228784,
+      "step_bytes": 98216,
+      "step_valid": true,
+      "step_volume_mm3": 706.6617,
+      "stl_bbox": {
+        "xmin": -5.0,
+        "xmax": 34.925,
+        "ymin": -5.0,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 39.925,
+        "dy": 10.0,
+        "dz": 6.45
+      },
+      "step_bbox": {
+        "xmin": -5.0,
+        "xmax": 34.925,
+        "ymin": -5.0,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 39.925,
+        "dy": 10.0,
+        "dz": 6.45
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Feet_Test_TPU_95A",
+      "stl_bytes": 237084,
+      "step_bytes": 48234,
+      "step_valid": true,
+      "step_volume_mm3": 785.6347,
+      "stl_bbox": {
+        "xmin": -5.0,
+        "xmax": 35.05,
+        "ymin": -5.0984,
+        "ymax": 5.0984,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 40.05,
+        "dy": 10.1968,
+        "dz": 6.45
+      },
+      "step_bbox": {
+        "xmin": -5.0,
+        "xmax": 35.05,
+        "ymin": -5.1,
+        "ymax": 5.1,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 40.05,
+        "dy": 10.2,
+        "dz": 6.45
+      },
+      "max_bbox_delta_mm": 0.0032,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Pin_Socket_Fit_Test_Coupon",
+      "stl_bytes": 894884,
+      "step_bytes": 203518,
+      "step_valid": true,
+      "step_volume_mm3": 5863.5056,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 49.7,
+        "ymin": -13.1991,
+        "ymax": 16.0,
+        "zmin": 0.0,
+        "zmax": 7.6,
+        "dx": 49.7,
+        "dy": 29.1991,
+        "dz": 7.6
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 49.7,
+        "ymin": -13.2,
+        "ymax": 16.0,
+        "zmin": 0.0,
+        "zmax": 7.6,
+        "dx": 49.7,
+        "dy": 29.2,
+        "dz": 7.6
+      },
+      "max_bbox_delta_mm": 0.0009,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "VESA_100mm_Dual_Ear_Fit_Jig",
+      "stl_bytes": 29884,
+      "step_bytes": 41612,
+      "step_valid": true,
+      "step_volume_mm3": 6540.0211,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 114.0,
+        "ymin": 0.0,
+        "ymax": 18.0,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 114.0,
+        "dy": 18.0,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 114.0,
+        "ymin": -0.0,
+        "ymax": 18.0,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 114.0,
+        "dy": 18.0,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "VESA_M4_Slot_Width_Gauge",
+      "stl_bytes": 48284,
+      "step_bytes": 80903,
+      "step_valid": true,
+      "step_volume_mm3": 3410.436,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 54.0,
+        "ymin": 0.0,
+        "ymax": 15.0,
+        "zmin": 0.0,
+        "zmax": 14.0,
+        "dx": 54.0,
+        "dy": 15.0,
+        "dz": 14.0
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 54.0,
+        "ymin": 0.0,
+        "ymax": 15.0,
+        "zmin": 0.0,
+        "zmax": 14.0,
+        "dx": 54.0,
+        "dy": 15.0,
+        "dz": 14.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    }
+  ],
   "objects": [
     {
       "name": "Pin_Socket_Fit_Test_Coupon",

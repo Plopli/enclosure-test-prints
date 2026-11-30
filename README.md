@@ -4,20 +4,20 @@ Standalone library of quick-printing, 100% support-free calibration coupons for 
 
 ---
 
-## Included Test Prints (`stl/`)
+## Included Test Prints (`stl/` + `step/`)
 
-All 8 `.stl` plates rest flat at `Z = 0.00 mm` with zero supports required.
+All 8 printable plates rest flat at `Z = 0.00 mm` with zero supports required and ship as paired `stl/<name>.stl` (`0.08 mm` mesh) and `step/<name>.step` (exact B-Rep, mm) files alongside the AP214 `Enclosure_Test_Prints_Assembly.step` reference:
 
-| STL File | Dimensions (mm) | Material | Purpose & Features Tested |
+| Part Stem (`stl/<name>.stl` + `step/<name>.step`) | Dimensions (mm) | Material | Purpose & Features Tested |
 | :--- | :--- | :--- | :--- |
-| `stl/Pin_Socket_Fit_Test_Coupon.stl` | `49.7 × 29.2 × 7.6` | PETG / ABS / ASA | **v2 Extended Pin/Socket Coupon:** 3 marked female sockets (`Ø2.80 / 3.00 / 3.20 mm` with `45°` lead-in funnels) + **6 marked male pins (`Ø2.00 / 2.10 / 2.20 / 2.30 / 2.40 / 2.50 mm`**, 1–6 radial notches). |
-| `stl/Example_Test_Set_Single_Stack.stl` | `36.8 × 14.0 × 20.7` | PETG / ABS / ASA | **Single-Stack Test Set:** 1-column Female-Base stacking assembly (`14 × 14 mm` Base pedestal tile + `15.00 mm` stacking standoff + top flanged Locking Plug). |
-| `stl/Combined_Enclosure_Fit_Test_Coupon.stl` | `86.0 × 41.2 × 15.0` | PETG / ABS / ASA | **v2 Combined Coupon:** **5-step Option A rabbet bar (`1.85 / 1.80 / 1.75 / 1.95 / 2.10 mm` lips**, `0.25..0.00 mm` clearance, 1–5 notches) + `12 mm` inverted Lid gauge + 6-pin/3-bore strip + `15 mm` `Y-` dovetail wing & male rail stub. |
-| `stl/Feet_Pocket_Test_Block.stl` | `56.0 × 22.0 × 4.8` | PETG / ABS / ASA | **v2 Support-Free 3-Bay Floor Block:** `2.40 mm` Base floor panel printed bottom-down testing 3 bridge-safe foot pocket designs (1–3 top-rim notches). |
-| `stl/Feet_Test_TPU_95A.stl` | `40.05 × 10.2 × 6.45` | **95A TPU** | **v2 TPU Feet (3 designs):** Bay 1 through-floor barbed snap stud, Bay 2 tapered dovetail snap plug, Bay 3 straight friction plug (1–3 radial rim notches). |
-| `stl/Feet_Test_Rigid_PLA_PETG_ABS.stl` | `39.93 × 10.0 × 6.45` | **PLA / PETG / ABS / ASA** | **v2 Rigid Feet (3 designs):** Bay 1 split-prong through-floor clip, Bay 2 4-petal cross-slotted dovetail plug, Bay 3 straight slip/glue plug (1–3 radial rim notches). |
-| `stl/VESA_M4_Slot_Width_Gauge.stl` | `54.0 × 15.0 × 14.0` | PETG / ABS / ASA | **VESA M4 Width Gauge:** 3-bay M4 thumbscrew U-slot gauge (`4.30 / 4.60 / 5.00 mm`, i.e. `R = 2.15 / 2.30 / 2.50 mm`) with `15.0 mm` step-out walls (`6.00 mm` screw-to-wall offset). |
-| `stl/VESA_100mm_Dual_Ear_Fit_Jig.stl` | `114.0 × 18.0 × 15.0` | PETG / ABS / ASA | **VESA 100 mm Dual-Ear Jig:** 1:1 BenQ PD2720U `100.00 mm` pitch dual-ear spine + **`4.30 mm`** U-slots + `45°` lower gusset + `15.0 mm` step-out wall. |
+| `Pin_Socket_Fit_Test_Coupon` | `49.7 × 29.2 × 7.6` | PETG / ABS / ASA | **v2 Extended Pin/Socket Coupon:** 3 marked female sockets (`Ø2.80 / 3.00 / 3.20 mm` with `45°` lead-in funnels) + **6 marked male pins (`Ø2.00 / 2.10 / 2.20 / 2.30 / 2.40 / 2.50 mm`**, 1–6 radial notches). |
+| `Example_Test_Set_Single_Stack` | `36.8 × 14.0 × 20.7` | PETG / ABS / ASA | **Single-Stack Test Set:** 1-column Female-Base stacking assembly (`14 × 14 mm` Base pedestal tile + `15.00 mm` stacking standoff + top flanged Locking Plug). |
+| `Combined_Enclosure_Fit_Test_Coupon` | `86.0 × 41.2 × 15.0` | PETG / ABS / ASA | **v2 Combined Coupon:** **5-step Option A rabbet bar (`1.85 / 1.80 / 1.75 / 1.95 / 2.10 mm` lips**, `0.25..0.00 mm` clearance, 1–5 notches) + `12 mm` inverted Lid gauge + 6-pin/3-bore strip + `15 mm` `Y-` dovetail wing & male rail stub. |
+| `Feet_Pocket_Test_Block` | `56.0 × 22.0 × 4.8` | PETG / ABS / ASA | **v2 Support-Free 3-Bay Floor Block:** `2.40 mm` Base floor panel printed bottom-down testing 3 bridge-safe foot pocket designs (1–3 top-rim notches). |
+| `Feet_Test_TPU_95A` | `40.05 × 10.2 × 6.45` | **95A TPU** | **v2 TPU Feet (3 designs):** Bay 1 through-floor barbed snap stud, Bay 2 tapered dovetail snap plug, Bay 3 straight friction plug (1–3 radial rim notches). |
+| `Feet_Test_Rigid_PLA_PETG_ABS` | `39.93 × 10.0 × 6.45` | **PLA / PETG / ABS / ASA** | **v2 Rigid Feet (3 designs):** Bay 1 split-prong through-floor clip, Bay 2 4-petal cross-slotted dovetail plug, Bay 3 straight slip/glue plug (1–3 radial rim notches). |
+| `VESA_M4_Slot_Width_Gauge` | `54.0 × 15.0 × 14.0` | PETG / ABS / ASA | **VESA M4 Width Gauge:** 3-bay M4 thumbscrew U-slot gauge (`4.30 / 4.60 / 5.00 mm`, i.e. `R = 2.15 / 2.30 / 2.50 mm`) with `15.0 mm` step-out walls (`6.00 mm` screw-to-wall offset). |
+| `VESA_100mm_Dual_Ear_Fit_Jig` | `114.0 × 18.0 × 15.0` | PETG / ABS / ASA | **VESA 100 mm Dual-Ear Jig:** 1:1 BenQ PD2720U `100.00 mm` pitch dual-ear spine + **`4.30 mm`** U-slots + `45°` lower gusset + `15.0 mm` step-out wall. |
 
 ---
 
@@ -103,6 +103,7 @@ Verified via `verify_enclosure.py check` after the final build:
 - **Bed-Adhesion Flatness:** All 8 printable `.stl` models rest flush at `ZMin = 0.0000 mm`
 - **Minimum Clearances:** Bay 1 & Bay 2 docked feet `0.0200 mm` (`≥ 0.02 mm`); Bay 3 docked feet `0.1200 mm` (`≥ 0.02 mm`); M4 thumbscrew shanks/heads `0.1500 mm` (`≥ 0.14 mm`)
 - **Floor Skin Integrity:** `0.0000 mm³` missing above Bay 2 (`Z = 1.52..2.40 mm`, `r = 4.00 mm`) and Bay 3 (`Z = 1.42..2.40 mm`, `r = 4.00 mm`) of `Feet_Pocket_Test_Block`
+- **STL ↔ STEP Parity:** `8/8` paired `stl/` + `step/` files (`isValid() = true`, `Volume > 0`, bounding-box delta `≤ 0.05 mm` across all plates)
 
 ## Regenerate, Verify & Render
 
@@ -115,6 +116,7 @@ python scripts/freecad_runner.py run --script scripts/verify_enclosure.py -- che
   --pairs-json verify_pairs.json \
   --min-clearance-json verify_clearance.json \
   --post-integrity-json verify_post_integrity.json \
+  --stl-dir stl --step-dir step \
   --output verification_report.json
 python scripts/freecad_runner.py run --script render_test_prints.py
 ```

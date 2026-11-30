@@ -37,7 +37,8 @@ from enclosure_primitives import (  # noqa: E402
     DEFAULT_STACK_CONE_H,
     DEFAULT_STACK_TIP_R,
     DEFAULT_WALL_TH,
-    export_stl,
+    export_assembly_step,
+    export_printable_part,
     make_female_pedestal,
     make_locking_plug,
     make_pin_socket_test_coupon,
@@ -544,7 +545,9 @@ def main() -> int:
     out_dir = Path(__file__).resolve().parent
     out_dir.mkdir(parents=True, exist_ok=True)
     stl_dir = out_dir / "stl"
+    step_dir = out_dir / "step"
     stl_dir.mkdir(parents=True, exist_ok=True)
+    step_dir.mkdir(parents=True, exist_ok=True)
 
     doc = FreeCAD.newDocument("Enclosure_Test_Prints")
 
@@ -586,7 +589,7 @@ def main() -> int:
         obj = doc.addObject("Part::Feature", name)
         obj.Shape = shp
         step_objs.append(obj)
-        export_stl(shp, str(stl_dir / f"{name}.stl"))
+        export_printable_part(shp, stl_dir, step_dir, name)
 
     # 4. Docked Verification Objects (stored in .FCStd only, not exported as STLs)
     def _dock_foot(foot_shp: Part.Shape, pocket_x: float, dz: float) -> Part.Shape:
@@ -623,7 +626,7 @@ def main() -> int:
     doc.saveAs(str(fcstd_path))
 
     step_path = out_dir / "Enclosure_Test_Prints_Assembly.step"
-    Part.export(step_objs, str(step_path))
+    export_assembly_step(step_objs, step_path)
 
     pairs = [[name, "Feet_Pocket_Test_Block"] for name, _ in docked_feet]
     pairs.extend([
@@ -651,6 +654,7 @@ def main() -> int:
     print(f"Generated FCStd: {fcstd_path}")
     print(f"Generated STEP:  {step_path}")
     print(f"Exported STLs:   {stl_dir}")
+    print(f"Exported STEPs:  {step_dir}")
     FreeCAD.closeDocument(doc.Name)
     return 0
 
