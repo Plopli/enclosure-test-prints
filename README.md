@@ -1,6 +1,6 @@
 # SBC Enclosure Fit-Test Print Library
 
-Standalone library of quick-printing, 100% support-free calibration coupons for verifying FDM tolerances across the **Polo-Home SBC Enclosure** family before committing to multi-hour full-shell prints.
+Standalone library of quick-printing, 100% support-free calibration coupons for verifying FDM tolerances across the **Plopli SBC Enclosure** family before committing to multi-hour full-shell prints.
 
 ---
 
@@ -121,7 +121,7 @@ python scripts/freecad_runner.py run --script render_test_prints.py
 
 ## Related Enclosure Repositories
 
-These calibration coupons target the **Polo-Home SBC Enclosure** family:
+These calibration coupons target the **Plopli SBC Enclosure** family:
 - **[rpi5-p33-wittypi5-enclosure](https://github.com/Plopli/rpi5-p33-wittypi5-enclosure)** — Raspberry Pi 5 + 52Pi P33 + Witty Pi 5 (uses `Pin_Socket_Fit_Test_Coupon.stl`, `Example_Test_Set_Single_Stack.stl`, and snap-in feet).
 - **[rpi5-p33-monitor-mount-enclosure](https://github.com/Plopli/rpi5-p33-monitor-mount-enclosure)** — Raspberry Pi 5 + 52Pi P33 + BenQ PD2720U VESA 100×100 dock (uses `Combined_Enclosure_Fit_Test_Coupon.stl`, VESA M4 screw test kit, and snap-in feet).
 - **[bpi-r4-enclosure](https://github.com/Plopli/bpi-r4-enclosure)** — Banana Pi BPI-R4 V1.1 router enclosure (uses snap-in feet and pin/bore clearances).
