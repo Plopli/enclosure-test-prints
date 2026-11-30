@@ -106,16 +106,17 @@ Verified via `verify_enclosure.py check` after the final build:
 
 ## Regenerate, Verify & Render
 
-```powershell
-$SKILL = "$HOME\.gemini\config\skills\freecad-electronics-enclosure\scripts"
-uv run "$SKILL\freecad_runner.py" run --script build_test_prints.py
-uv run "$SKILL\freecad_runner.py" run --script "$SKILL\verify_enclosure.py" -- check `
-  --fcstd Enclosure_Test_Prints.FCStd `
-  --pairs-json verify_pairs.json `
-  --min-clearance-json verify_clearance.json `
-  --post-integrity-json verify_post_integrity.json `
+Shared FreeCAD runner, primitives, verifier, and renderer scripts are vendored in `scripts/` from [enclosure-cad-tools](https://github.com/Plopli/enclosure-cad-tools) (requires Python 3.10+ and FreeCAD 1.0+):
+
+```bash
+python scripts/freecad_runner.py run --script build_test_prints.py
+python scripts/freecad_runner.py run --script scripts/verify_enclosure.py -- check \
+  --fcstd Enclosure_Test_Prints.FCStd \
+  --pairs-json verify_pairs.json \
+  --min-clearance-json verify_clearance.json \
+  --post-integrity-json verify_post_integrity.json \
   --output verification_report.json
-uv run "$SKILL\freecad_runner.py" run --script render_test_prints.py
+python scripts/freecad_runner.py run --script render_test_prints.py
 ```
 
 ## Related Enclosure Repositories
