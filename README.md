@@ -128,6 +128,10 @@ These calibration coupons target the **Plopli SBC Enclosure** family:
 - **[rpi5-p33-monitor-mount-enclosure](https://github.com/Plopli/rpi5-p33-monitor-mount-enclosure)** — Raspberry Pi 5 + 52Pi P33 + BenQ PD2720U VESA 100×100 dock (uses `Combined_Enclosure_Fit_Test_Coupon.stl`, VESA M4 screw test kit, and snap-in feet).
 - **[bpi-r4-enclosure](https://github.com/Plopli/bpi-r4-enclosure)** — Banana Pi BPI-R4 V1.1 router enclosure (uses snap-in feet and pin/bore clearances).
 
+## AI-Assisted Creation
+
+The artifacts in this repository (parametric CAD scripts, 3D models, STL/STEP exports, verification scripts, renders, and documentation) were created using AI — specifically **Antigravity** with **Gemini** — under human direction and review.
+
 ## License & Support
 
 Copyright © 2026 **Plopli**
