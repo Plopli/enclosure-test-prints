@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
-"""Parametric FreeCAD generator for the standalone Enclosure_Test_Prints library (v2).
+"""Parametric FreeCAD generator for the standalone Enclosure_Test_Prints library (v3).
 
 Consolidates the 2 existing enclosure fit-test coupons and adds print-calibrated test prints for:
-- Extended pin/socket coupon: Dia 2.80/3.00/3.20 mm bores + Dia 2.00/2.10/2.20/2.30/2.40/2.50 mm pins.
+- Extended pin/socket coupon: Dia 2.80/3.00/3.20 mm bores + 11 pins (Dia 2.00..3.00 mm).
 - 5-step Option A rabbet coupon: 1.85 / 1.80 / 1.75 / 1.95 / 2.10 mm lips (0.25..0.00 mm clearance).
+- 11-step Y- dovetail coupon: unchanged female wing + 11 progressively tighter male rail stubs (w_out 11.20..12.20 mm).
+- Flush Dovetail Locking-Pin Calibration Set: Coupon_Dovetail_Socket_Set (3x Y+ wings with horizontal
+  Dia 2.80/3.00/3.20 blind sockets), Coupon_Dovetail_Key_Set (3x keys with flush stadium tweezer pocket
+  and Dia 2.90/3.10/3.30 through-bores), and Coupon_Tweezer_Pins_11x (11x Dia 2.00..3.00 pins on labeled rail).
 - Support-free 3-design snap-in feet test kit (Bay 1 Through-Floor Snap-Hole, Bay 2 Tapered
   Dovetail Cup, Bay 3 Flat Cup / Silicone Bumper Seat) for both 95A TPU and rigid PLA/PETG/ABS.
 - BenQ / VESA 100x100 M4 adapter screw fitting (4.30/4.60/5.00 mm width gauge + 100 mm dual-ear jig).
+
+Locked 2026-12-04 PLA-HW Fit-Test Winners (`MATERIAL_PROFILES["pla_hw"]` default in `enclosure_primitives.py`):
+- Sliding dovetail key (5-notch stub in 8<->12 mm canonical track): w_outer = 11.60 mm (w_inner = 7.60 mm, tol_k = 0.20 mm, tol_y = 0.30 mm).
+- Flush tweezer-grab dovetail locking pin: Dia 2.80 mm horizontal wall socket (Dia 3.80 x 1.00 mm funnel),
+  Dia 2.90 mm key through-bore (Dia 3.90 x 1.00 mm funnel + 4.80 x 8.00 x 2.00 mm stadium pocket),
+  Dia 2.50 x 6.50 mm pin shaft (8.50 mm total, 4.40 x 3.00 x 2.00 mm stadium head, 0.40 mm collar, 1.20 mm cone).
+- Standoff / PCB alignment stack: Dia 2.80 x 6.00 mm socket (Dia 3.80 x 1.00 mm funnel) + Dia 2.60 mm pin
+  with <= Dia 2.68 mm (R <= 1.34 mm) M2.5 pass-through root-collar guardrail inside Dia 2.75 mm PCB holes.
+- Note: All multi-diameter sweep coupons are intentionally preserved for future PETG / ABS / ASA calibration
+  (`MATERIAL_PROFILES["engineering_polymer"]`, UNTESTED / PENDING FIT-TEST).
 """
 
 from __future__ import annotations
@@ -14,6 +28,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 import FreeCAD
@@ -39,11 +54,91 @@ from enclosure_primitives import (  # noqa: E402
     DEFAULT_WALL_TH,
     export_assembly_step,
     export_printable_part,
+    make_dovetail_wing,
     make_female_pedestal,
+    make_female_pocket,
     make_locking_plug,
-    make_pin_socket_test_coupon,
+    make_pin,
     make_stacking_standoff,
 )
+
+
+@dataclass(frozen=True)
+class Params:
+    """Single source of truth for the Flush Dovetail Locking-Pin Calibration Set (mm)."""
+
+    socket_bore_ds: tuple[float, ...] = (2.80, 3.00, 3.20)
+    key_bore_oversize: float = 0.10
+    pin_shaft_ds: tuple[float, ...] = (
+        2.00, 2.10, 2.20, 2.30, 2.40, 2.50, 2.60, 2.70, 2.80, 2.90, 3.00
+    )
+
+    # Socket block & canonical Polo-Home Y+ wing
+    wall_th: float = 2.40
+    boss_corbel_th: float = 2.00
+    boss_rear_backing: float = 1.00
+    socket_bore_depth: float = 4.40
+    wing_w: float = 22.00
+    wing_dx: float = 5.00
+    wing_w_inner: float = 8.00
+    wing_w_outer: float = 12.00
+    wing_stop_h: float = 2.40
+    wing_h: float = 20.00
+    wing_pitch_x: float = 26.00
+    wing_margin_x: float = 4.00
+
+    # Key & flush stadium tweezer pocket
+    key_len: float = 20.00
+    key_tol_k: float = 0.40
+    key_tol_y: float = 0.30
+    key_chamfer: float = 0.80
+    pocket_w: float = 4.80
+    pocket_l: float = 8.00
+    pocket_d: float = 2.00
+
+    # Uniform tweezer-grab stadium head
+    head_w: float = 4.40
+    head_th: float = 3.00
+    head_h: float = 2.00
+
+    # Canonical conical engagement & pin geometry
+    pin_shaft_len: float = 6.50
+    funnel_oversize_d: float = 1.00
+    funnel_h: float = 1.00
+    pin_tip_cone_h: float = 1.20
+    pin_tip_d_reduction: float = 1.00
+    pin_collar_h: float = 0.40
+
+    # Labeled pin carrier rail
+    pin_pitch_x: float = 10.00
+    rail_h: float = 1.20
+    rail_d: float = 7.50
+    tab_w: float = 0.80
+    tab_h: float = 0.40
+    label_depth: float = 0.50
+
+    @property
+    def key_bore_ds(self) -> tuple[float, ...]:
+        return tuple(round(d + self.key_bore_oversize, 3) for d in self.socket_bore_ds)
+
+    @property
+    def boss_total_th(self) -> float:
+        return self.socket_bore_depth + self.boss_rear_backing
+
+    @property
+    def socket_z(self) -> float:
+        return (self.wing_stop_h + self.wing_h) / 2.0
+
+    @property
+    def key_depth(self) -> float:
+        return self.wing_dx - self.key_tol_y
+
+    @property
+    def key_bore_y(self) -> float:
+        return self.socket_z - self.wing_stop_h
+
+
+PARAMS = Params()
 
 # ---------------------------------------------------------------------------
 # Shared Enclosure & Test-Print Constants (mm)
@@ -70,7 +165,7 @@ PLUG_CAP_R = 2.80
 PLUG_CAP_H = 2.00
 
 EXTENDED_BORE_RADII = (1.40, 1.50, 1.60)
-EXTENDED_PIN_RADII = (1.00, 1.05, 1.10, 1.15, 1.20, 1.25)
+EXTENDED_PIN_RADII = (1.00, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.35, 1.40, 1.45, 1.50)
 
 # Option A Rabbet & Y- Dovetail Constants
 RABBET_LIP_H = 2.50
@@ -81,6 +176,19 @@ DT_WING_W = 22.00
 DT_DX = 5.00
 DT_W_IN = 8.00
 DT_W_OUT = 12.00
+DOVETAIL_MALE_SPECS = (
+    (0.40, 0.30),   # Row A #1: w_in=7.20, w_out=11.20 (~0.2600 mm min clr)
+    (0.35, 0.275),  # Row A #2: w_in=7.30, w_out=11.30 (~0.2228 mm min clr)
+    (0.30, 0.25),   # Row A #3: w_in=7.40, w_out=11.40 (~0.1857 mm min clr)
+    (0.25, 0.20),   # Row A #4: w_in=7.50, w_out=11.50 (~0.1578 mm min clr)
+    (0.20, 0.15),   # Row A #5: w_in=7.60, w_out=11.60 (~0.1300 mm min clr)
+    (0.15, 0.10),   # Row A #6: w_in=7.70, w_out=11.70 (~0.1000 mm min clr)
+    (0.10, 0.10),   # Row B #1: w_in=7.80, w_out=11.80 (~0.0557 mm min clr)
+    (0.05, 0.10),   # Row B #2: w_in=7.90, w_out=11.90 (~0.0093 mm min clr)
+    (0.00, 0.10),   # Row B #3: w_in=8.00, w_out=12.00 (nominal line-to-line / tight test)
+    (-0.05, 0.10),  # Row B #4: w_in=8.10, w_out=12.10 (+0.10 mm oversize interference test)
+    (-0.10, 0.10),  # Row B #5: w_in=8.20, w_out=12.20 (+0.20 mm oversize interference test)
+)
 
 # Support-Free 3-Design Feet Test Kit Constants
 FOOT_BLOCK_L = 56.00
@@ -157,6 +265,80 @@ def build_example_test_stack_plate() -> Part.Shape:
     return ped_block.fuse(standoff_15).fuse(plug_single)
 
 
+def build_pin_socket_test_coupon(
+    bore_radii: tuple[float, ...] = EXTENDED_BORE_RADII,
+    pin_radii: tuple[float, ...] = EXTENDED_PIN_RADII,
+    sock_depth: float = SOCK_DEPTH,
+    pin_total_h: float = PI5_PCB_TH + PIN_ENGAGE,
+) -> Part.Shape:
+    """Build v3 FDM fit-test plate: 3 marked female bores + 2-row grid of marked male test pins."""
+    z_axis = FreeCAD.Vector(0, 0, 1)
+    block_l, block_w, block_h = 46.0, 16.0, 7.5
+    block = make_box(0.0, block_l, 0.0, block_w, 0.0, block_h)
+
+    for idx, br in enumerate(bore_radii):
+        cx = 10.0 + idx * 13.0
+        cy = block_w / 2.0
+        pocket = make_female_pocket(
+            0.0, 0.0, 0.0, depth=sock_depth, bore_r=br, funnel_r=br + 0.50, funnel_h=1.00
+        )
+        pocket.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), 180.0)
+        pocket.translate(FreeCAD.Vector(cx, cy, block_h))
+        block = block.cut(pocket)
+        for n in range(idx + 1):
+            nx = cx + (n - idx * 0.5) * 2.2 - 0.5
+            block = block.cut(make_box(nx, nx + 1.0, -0.2, 1.3, block_h - 1.5, block_h + 0.5))
+
+    combined = block
+    cap_r = 3.20
+    cap_h = 2.00
+    tip_r = 0.55
+    cone_h = 1.20
+
+    for idx, pr in enumerate(pin_radii):
+        row = idx // 6
+        col = idx % 6
+        px = 4.0 + col * 8.5
+        py = -10.0 - row * 9.0
+        cap = Part.makeCylinder(cap_r, cap_h, FreeCAD.Vector(px, py, 0.0), z_axis)
+
+        if row == 1:
+            keyway = make_box(-1.00, 1.00, cap_r - 0.85, cap_r + 0.40, -0.10, cap_h + 0.20)
+            keyway.translate(FreeCAD.Vector(px, py, 0.0))
+            cap = cap.cut(keyway)
+
+        for n in range(col + 1):
+            ang = (n - col * 0.5) * 26.0
+            notch = make_box(-0.35, 0.35, -cap_r - 0.40, -cap_r + 0.70, -0.10, cap_h + 0.10)
+            notch.rotate(FreeCAD.Vector(0.0, 0.0, 0.0), z_axis, ang)
+            notch.translate(FreeCAD.Vector(px, py, 0.0))
+            cap = cap.cut(notch)
+
+        if pr < 1.35:
+            pin = make_pin(
+                px,
+                py,
+                cap_h,
+                total_h=pin_total_h,
+                pin_r=pr,
+                collar_r=min(pr + 0.20, 1.35),
+                collar_h=0.35,
+                tip_r=tip_r,
+                cone_h=cone_h,
+            )
+        else:
+            shaft_h = pin_total_h - cone_h
+            shaft = Part.makeCylinder(pr, shaft_h, FreeCAD.Vector(px, py, cap_h), z_axis)
+            cone = Part.makeCone(
+                pr, tip_r, cone_h, FreeCAD.Vector(px, py, cap_h + shaft_h), z_axis
+            )
+            pin = shaft.fuse(cone)
+
+        combined = combined.fuse(cap).fuse(pin)
+
+    return combined
+
+
 def _make_dovetail_male_prism(
     height: float,
     w_inner: float = DT_W_IN,
@@ -166,19 +348,20 @@ def _make_dovetail_male_prism(
     tol_y: float = 0.30,
     top_chamfer: float = 0.80,
 ) -> Part.Shape:
-    """Build a vertical male dovetail rail section centered at X=0 in local Y=[0..dx_wing-tol_y]."""
+    """Build a vertical male dovetail rail section centered at X=0 in local Y=[tol_y..dx_wing-tol_y]."""
     half_in = (w_inner - 2.0 * tol_k) / 2.0
     half_out = (w_outer - 2.0 * tol_k) / 2.0
     y_outer_face = dx_wing - tol_y
     y_neck_face = tol_y
+    y_embed = -tol_y - 0.10
 
     pts = [
-        FreeCAD.Vector(-half_in, -0.40, 0.0),
+        FreeCAD.Vector(-half_in, y_embed, 0.0),
         FreeCAD.Vector(-half_in, y_neck_face, 0.0),
         FreeCAD.Vector(-half_out, y_outer_face, 0.0),
         FreeCAD.Vector(half_out, y_outer_face, 0.0),
         FreeCAD.Vector(half_in, y_neck_face, 0.0),
-        FreeCAD.Vector(half_in, -0.40, 0.0),
+        FreeCAD.Vector(half_in, y_embed, 0.0),
     ]
     pts.append(pts[0])
     rail = Part.Face(Part.makePolygon(pts)).extrude(FreeCAD.Vector(0.0, 0.0, height))
@@ -194,11 +377,35 @@ def _make_dovetail_male_prism(
     return rail
 
 
-def build_combined_fit_test_coupon() -> Part.Shape:
-    """Combined Fit_Test_Coupon v2:
+def _make_dovetail_male_stub(
+    tol_k: float,
+    tol_y: float,
+    notch_count: int,
+    stepped_back: bool = False,
+    height: float = 15.00,
+) -> Part.Shape:
+    """Build a standalone male dovetail rail stub with 1..N top-back notches and optional corner steps."""
+    rail_stub_back = make_box(-8.00, 8.00, -tol_y - 3.00, -tol_y, 0.0, height)
+    rail_stub_male = _make_dovetail_male_prism(
+        height=height, tol_k=tol_k, tol_y=tol_y, top_chamfer=0.80
+    )
+    stub = rail_stub_back.fuse(rail_stub_male)
+    if stepped_back:
+        stub = stub.cut(make_box(-8.20, -6.00, -tol_y - 3.20, -tol_y - 1.60, -0.10, height + 0.10))
+        stub = stub.cut(make_box(6.00, 8.20, -tol_y - 3.20, -tol_y - 1.60, -0.10, height + 0.10))
+    for n in range(notch_count):
+        nx = (n - (notch_count - 1) * 0.5) * 2.20 - 0.50
+        stub = stub.cut(
+            make_box(nx, nx + 1.00, -tol_y - 3.20, -tol_y - 1.80, height - 2.00, height + 0.20)
+        )
+    return stub
+
+
+def build_combined_fit_test_coupon() -> tuple[Part.Shape, Part.Shape, list[tuple[str, Part.Shape]]]:
+    """Combined Fit_Test_Coupon v3:
     - 5-step Option A rabbet bar (1.85 / 1.80 / 1.75 / 1.95 / 2.10 mm lips, 1..5 notches) + Lid gauge
-    - Extended Pin/Socket strip (Dia 2.80/3.00/3.20 bores + Dia 2.00..2.50 mm pins, 1..6 notches)
-    - 15 mm tall Y- dovetail wing + male rail dock stub.
+    - Extended Pin/Socket strip (Dia 2.80/3.00/3.20 bores + 11 pins Dia 2.00..3.00 mm in 2 rows)
+    - Unchanged 15 mm tall Y- dovetail wing + 11 progressively tighter male rail stubs (w_out 11.20..12.20 mm).
     """
     seg_w = 14.00
     lip_ths = (1.85, 1.80, 1.75, 1.95, 2.10)  # 0.25, 0.30, 0.35, 0.15, 0.00 mm nominal clr
@@ -256,7 +463,7 @@ def build_combined_fit_test_coupon() -> Part.Shape:
     gauge = Part.Face(Part.makePolygon(g_pts)).extrude(FreeCAD.Vector(gauge_w, 0.0, 0.0))
     gauge.translate(FreeCAD.Vector(74.00, 28.00, 0.0))
 
-    pin_sock = make_pin_socket_test_coupon(
+    pin_sock = build_pin_socket_test_coupon(
         bore_radii=EXTENDED_BORE_RADII,
         pin_radii=EXTENDED_PIN_RADII,
         sock_depth=SOCK_DEPTH,
@@ -273,15 +480,42 @@ def build_combined_fit_test_coupon() -> Part.Shape:
     ]
     wing_slot_pts.append(wing_slot_pts[0])
     wing_slot = Part.Face(Part.makePolygon(wing_slot_pts)).extrude(FreeCAD.Vector(0.0, 0.0, 13.50))
-    wing_assembly = wing_block.cut(wing_slot)
+    wing_local = wing_block.cut(wing_slot)
+    wing_assembly = wing_local.copy()
     wing_assembly.translate(FreeCAD.Vector(54.00, 16.00, 0.0))
 
-    rail_stub_back = make_box(-8.00, 8.00, -3.30, -0.30, 0.0, 15.00)
-    rail_stub_male = _make_dovetail_male_prism(height=15.00, top_chamfer=0.80)
-    rail_stub = rail_stub_back.fuse(rail_stub_male)
-    rail_stub.translate(FreeCAD.Vector(65.00, 3.30, 0.0))
+    positive_clearance_stubs_local: list[tuple[str, Part.Shape]] = []
+    stub_parts: list[Part.Shape] = []
+    for idx, (tol_k, tol_y) in enumerate(DOVETAIL_MALE_SPECS):
+        row = idx // 6
+        col = idx % 6
+        stepped_back = row == 1
+        stub_local = _make_dovetail_male_stub(
+            tol_k=tol_k,
+            tol_y=tol_y,
+            notch_count=col + 1,
+            stepped_back=stepped_back,
+            height=15.00,
+        )
+        if idx < 8:
+            positive_clearance_stubs_local.append((f"Dovetail_Male_{idx + 1}_Docked", stub_local))
+        cx = 8.0 + col * 20.0
+        y_back = -24.00 if row == 0 else -35.50
+        stub_placed = stub_local.copy()
+        stub_placed.translate(FreeCAD.Vector(cx, y_back + tol_y + 3.00, 0.0))
+        stub_parts.append(stub_placed)
 
-    return rabbet_bar.fuse(gauge).fuse(pin_sock).fuse(wing_assembly).fuse(rail_stub)
+    sub_parts = [rabbet_bar, gauge, pin_sock, wing_assembly, *stub_parts]
+    combined = sub_parts[0]
+    for p in sub_parts[1:]:
+        combined = combined.fuse(p)
+
+    expected_vol = sum(p.Volume for p in sub_parts)
+    assert abs(combined.Volume - expected_vol) < 1e-2, (
+        f"Combined coupon sub-part overlap detected: fused={combined.Volume:.4f}, sum={expected_vol:.4f}"
+    )
+
+    return combined, wing_local, positive_clearance_stubs_local
 
 
 # ---------------------------------------------------------------------------
@@ -541,6 +775,294 @@ def make_m4_thumbscrew_mockup(axis: str = "y") -> Part.Shape:
     raise ValueError(f"Unsupported axis: {axis}")
 
 
+# ---------------------------------------------------------------------------
+# 4. Flush Dovetail Locking-Pin Calibration Set
+# ---------------------------------------------------------------------------
+def _find_label_font() -> str:
+    """Locate a portable TrueType font for debossed calibration labels."""
+    windir = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+    candidates = [
+        os.environ.get("ENCLOSURE_LABEL_FONT", ""),
+        str(windir / "arialbd.ttf"),
+        str(windir / "arial.ttf"),
+        str(windir / "consolab.ttf"),
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+        "/Library/Fonts/Arial Bold.ttf",
+    ]
+    for path in candidates:
+        if path and Path(path).is_file():
+            return path
+    raise FileNotFoundError("No suitable TTF label font found; set ENCLOSURE_LABEL_FONT.")
+
+
+def _make_text_solid(text: str, size: float, depth: float) -> Part.Shape:
+    """Build a valid extruded 3D text solid centered at X=0, Y=0 with Z=[0..depth]."""
+    wire_groups = Part.makeWireString(text, _find_label_font(), size, 0.0)
+    solids = []
+    for wires in wire_groups:
+        if not wires:
+            continue
+        face = Part.makeFace(wires, "Part::FaceMakerBullseye")
+        solids.append(face.extrude(FreeCAD.Vector(0.0, 0.0, depth)))
+    if not solids:
+        raise ValueError(f"Failed to generate text geometry for {text!r}")
+    comp = Part.Compound(solids)
+    bb = comp.BoundBox
+    comp.translate(FreeCAD.Vector(-(bb.XMin + bb.XMax) / 2.0, -(bb.YMin + bb.YMax) / 2.0, -bb.ZMin))
+    return comp
+
+
+def _make_stadium_prism(length_x: float, width_y: float, height_z: float) -> Part.Shape:
+    """Build a centered stadium prism [length_x x width_y x height_z] along Z=[0..height_z]."""
+    z_axis = FreeCAD.Vector(0, 0, 1)
+    if length_x >= width_y:
+        r = width_y / 2.0
+        half_flat = (length_x - width_y) / 2.0
+        parts = [
+            Part.makeCylinder(r, height_z, FreeCAD.Vector(-half_flat, 0.0, 0.0), z_axis),
+            Part.makeCylinder(r, height_z, FreeCAD.Vector(half_flat, 0.0, 0.0), z_axis),
+        ]
+        if half_flat > 1e-4:
+            parts.append(make_box(-half_flat, half_flat, -r, r, 0.0, height_z))
+    else:
+        r = length_x / 2.0
+        half_flat = (width_y - length_x) / 2.0
+        parts = [
+            Part.makeCylinder(r, height_z, FreeCAD.Vector(0.0, -half_flat, 0.0), z_axis),
+            Part.makeCylinder(r, height_z, FreeCAD.Vector(0.0, half_flat, 0.0), z_axis),
+        ]
+        if half_flat > 1e-4:
+            parts.append(make_box(-r, r, -half_flat, half_flat, 0.0, height_z))
+    shp = parts[0]
+    for part in parts[1:]:
+        shp = shp.fuse(part)
+    return shp
+
+
+def build_coupon_dovetail_socket_set(p: Params = PARAMS) -> Part.Shape:
+    """Build upright 20 mm wall + 45-deg corbeled boss with 3 Y+ wings and horizontal blind bores."""
+    n_wings = len(p.socket_bore_ds)
+    total_x = 2.0 * p.wing_margin_x + (n_wings - 1) * p.wing_pitch_x + p.wing_w
+    y_boss = -p.boss_total_th
+    z_corbel_bot = p.wing_stop_h + 0.80
+    z_corbel_top = z_corbel_bot + (p.boss_total_th - p.wall_th)
+
+    yz_pts = [
+        FreeCAD.Vector(0.0, 0.0, 0.0),
+        FreeCAD.Vector(0.0, -p.wall_th, 0.0),
+        FreeCAD.Vector(0.0, -p.wall_th, z_corbel_bot),
+        FreeCAD.Vector(0.0, y_boss, z_corbel_top),
+        FreeCAD.Vector(0.0, y_boss, p.wing_h),
+        FreeCAD.Vector(0.0, 0.0, p.wing_h),
+    ]
+    yz_pts.append(yz_pts[0])
+    block = Part.Face(Part.makePolygon(yz_pts)).extrude(FreeCAD.Vector(total_x, 0.0, 0.0))
+
+    y_neg = FreeCAD.Vector(0, -1, 0)
+    wing_centers = [p.wing_margin_x + p.wing_w / 2.0 + i * p.wing_pitch_x for i in range(n_wings)]
+    for xc, bore_d in zip(wing_centers, p.socket_bore_ds):
+        wing = make_dovetail_wing(
+            xc,
+            y_wall=0.0,
+            side=1,
+            z_wing_min=0.0,
+            z_slot_min=p.wing_stop_h,
+            z_top=p.wing_h,
+            w_wing_x=p.wing_w,
+            dx_wing=p.wing_dx,
+            w_inner=p.wing_w_inner,
+            w_outer=p.wing_w_outer,
+        )
+        block = block.fuse(wing)
+
+        bore_r = bore_d / 2.0
+        funnel_r = bore_r + p.funnel_oversize_d / 2.0
+        bore_cyl = Part.makeCylinder(
+            bore_r, p.socket_bore_depth + 0.20, FreeCAD.Vector(xc, 0.20, p.socket_z), y_neg
+        )
+        funnel = Part.makeCone(
+            funnel_r, bore_r, p.funnel_h, FreeCAD.Vector(xc, 0.0, p.socket_z), y_neg
+        )
+        mouth = Part.makeCylinder(funnel_r, 0.20, FreeCAD.Vector(xc, 0.20, p.socket_z), y_neg)
+        block = block.cut(bore_cyl.fuse(funnel).fuse(mouth))
+
+        backing_probe = Part.makeCylinder(
+            2.00, p.boss_rear_backing - 0.04, FreeCAD.Vector(xc, y_boss, p.socket_z), FreeCAD.Vector(0, 1, 0)
+        )
+        assert backing_probe.cut(block).Volume <= 1e-4, (
+            f"Insufficient rear backing behind Ø{bore_d:.2f} mm socket bore"
+        )
+
+        lbl = _make_text_solid(f"{bore_d:.1f}", size=3.80, depth=0.70)
+        lbl.translate(FreeCAD.Vector(xc, y_boss / 2.0, p.wing_h - 0.50))
+        block = block.cut(lbl)
+
+    return block
+
+
+def build_coupon_dovetail_key_set(p: Params = PARAMS) -> tuple[Part.Shape, list[Part.Shape]]:
+    """Build 3x support-free flat dovetail keys with flush stadium tweezer pocket & entry funnels."""
+    z_axis = FreeCAD.Vector(0, 0, 1)
+    half_out = (p.wing_w_outer - 2.0 * p.key_tol_k) / 2.0
+    half_in = (p.wing_w_inner - 2.0 * p.key_tol_k) / 2.0
+    xz_pts = [
+        FreeCAD.Vector(-half_out, 0.0, 0.0),
+        FreeCAD.Vector(half_out, 0.0, 0.0),
+        FreeCAD.Vector(half_in, 0.0, p.key_depth),
+        FreeCAD.Vector(-half_in, 0.0, p.key_depth),
+    ]
+    xz_pts.append(xz_pts[0])
+
+    key_locals: list[Part.Shape] = []
+    placed_keys: list[Part.Shape] = []
+    pitch_x = 16.00
+
+    for idx, key_bore_d in enumerate(p.key_bore_ds):
+        key = Part.Face(Part.makePolygon(xz_pts)).extrude(FreeCAD.Vector(0.0, p.key_len, 0.0))
+        bot_edges = [
+            e for e in key.Edges
+            if abs(e.BoundBox.YMin) < 0.01 and abs(e.BoundBox.YMax) < 0.01
+        ]
+        if bot_edges and p.key_chamfer > 0:
+            key = key.makeChamfer(p.key_chamfer, bot_edges)
+
+        pocket_floor_z = p.key_depth - p.pocket_d
+        pocket = _make_stadium_prism(p.pocket_w, p.pocket_l, p.pocket_d + 0.30)
+        pocket.translate(FreeCAD.Vector(0.0, p.key_bore_y, pocket_floor_z))
+        key = key.cut(pocket)
+
+        bore_r = key_bore_d / 2.0
+        funnel_r = bore_r + p.funnel_oversize_d / 2.0
+        through_bore = Part.makeCylinder(
+            bore_r, pocket_floor_z + 0.40, FreeCAD.Vector(0.0, p.key_bore_y, -0.20), z_axis
+        )
+        funnel = Part.makeCone(
+            bore_r,
+            funnel_r,
+            p.funnel_h,
+            FreeCAD.Vector(0.0, p.key_bore_y, pocket_floor_z - p.funnel_h),
+            z_axis,
+        )
+        mouth = Part.makeCylinder(
+            funnel_r, 0.25, FreeCAD.Vector(0.0, p.key_bore_y, pocket_floor_z), z_axis
+        )
+        key = key.cut(through_bore.fuse(funnel).fuse(mouth))
+
+        end_lbl = _make_text_solid(f"{key_bore_d:.1f}", size=2.80, depth=0.65)
+        end_lbl.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), 90.0)
+        end_lbl.translate(FreeCAD.Vector(0.0, p.key_len + 0.20, 2.15))
+        key = key.cut(end_lbl)
+
+        top_lbl = _make_text_solid(f"{key_bore_d:.1f}", size=3.00, depth=0.60)
+        top_lbl.translate(FreeCAD.Vector(0.0, 16.40, p.key_depth - 0.40))
+        key = key.cut(top_lbl)
+
+        key_locals.append(key)
+        placed = key.copy()
+        placed.translate(FreeCAD.Vector(half_out + idx * pitch_x, 0.0, 0.0))
+        placed_keys.append(placed)
+
+    combined = placed_keys[0]
+    for pk in placed_keys[1:]:
+        combined = combined.fuse(pk)
+
+    expected_vol = sum(pk.Volume for pk in placed_keys)
+    assert abs(combined.Volume - expected_vol) < 1e-2, "Key set spacing overlap detected"
+    return combined, key_locals
+
+
+def _make_stadium_wire(length_x: float, width_y: float, z: float) -> Part.Wire:
+    """Build a closed XY stadium (or circle) wire at height Z."""
+    if length_x <= width_y + 1e-4:
+        return Part.Wire([Part.makeCircle(length_x / 2.0, FreeCAD.Vector(0.0, 0.0, z))])
+    r = width_y / 2.0
+    half_flat = (length_x - width_y) / 2.0
+    z_axis = FreeCAD.Vector(0, 0, 1)
+    e1 = Part.makeLine(FreeCAD.Vector(-half_flat, -r, z), FreeCAD.Vector(half_flat, -r, z))
+    a1 = Part.makeCircle(r, FreeCAD.Vector(half_flat, 0.0, z), z_axis, -90.0, 90.0)
+    e2 = Part.makeLine(FreeCAD.Vector(half_flat, r, z), FreeCAD.Vector(-half_flat, r, z))
+    a2 = Part.makeCircle(r, FreeCAD.Vector(-half_flat, 0.0, z), z_axis, 90.0, 270.0)
+    return Part.Wire([e1, a1, e2, a2])
+
+
+def _make_single_tweezer_pin(shaft_d: float, p: Params = PARAMS) -> Part.Shape:
+    """Build a single tweezer-grab shear pin cap-down at Z=[0..head_h + pin_shaft_len]."""
+    z_axis = FreeCAD.Vector(0, 0, 1)
+    r_shaft = shaft_d / 2.0
+    r_tip = r_shaft - p.pin_tip_d_reduction / 2.0
+    cyl_h = p.pin_shaft_len - p.pin_tip_cone_h
+
+    head = _make_stadium_prism(p.head_w, p.head_th, p.head_h)
+
+    # Keep collar strictly within the +/-1.50 mm flat grip faces with zero untrimmed B-Rep bounds
+    half_th = p.head_th / 2.0
+    r_collar = r_shaft + p.pin_collar_h
+    if r_collar <= half_th + 1e-6:
+        collar = Part.makeCone(
+            r_collar, r_shaft, p.pin_collar_h, FreeCAD.Vector(0.0, 0.0, p.head_h), z_axis
+        )
+    elif r_shaft < half_th - 1e-4:
+        w_bot = _make_stadium_wire(2.0 * r_collar, p.head_th, p.head_h)
+        w_top = Part.Wire([Part.makeCircle(r_shaft, FreeCAD.Vector(0.0, 0.0, p.head_h + p.pin_collar_h))])
+        collar = Part.makeLoft([w_bot, w_top], True, True)
+    else:
+        r_inner = max(half_th - p.pin_collar_h, 0.10)
+        dx = r_collar - half_th
+        c_left = Part.makeCone(
+            half_th, r_inner, p.pin_collar_h, FreeCAD.Vector(-dx, 0.0, p.head_h), z_axis
+        )
+        c_right = Part.makeCone(
+            half_th, r_inner, p.pin_collar_h, FreeCAD.Vector(dx, 0.0, p.head_h), z_axis
+        )
+        collar = c_left.fuse(c_right)
+
+    shaft = Part.makeCylinder(r_shaft, cyl_h, FreeCAD.Vector(0.0, 0.0, p.head_h), z_axis)
+    tip = Part.makeCone(
+        r_shaft, r_tip, p.pin_tip_cone_h, FreeCAD.Vector(0.0, 0.0, p.head_h + cyl_h), z_axis
+    )
+    return head.fuse(collar).fuse(shaft).fuse(tip)
+
+
+def build_coupon_tweezer_pins_11x(p: Params = PARAMS) -> tuple[Part.Shape, dict[str, Part.Shape]]:
+    """Build 11x cap-down tweezer-grab pins (Dia 2.00..3.00) on a labeled snip-off carrier rail."""
+    n_pins = len(p.pin_shaft_ds)
+    margin_x = 6.00
+    rail_len = 2.0 * margin_x + (n_pins - 1) * p.pin_pitch_x
+    rail = make_box(0.0, rail_len, 0.0, p.rail_d, 0.0, p.rail_h)
+
+    pin_singles: dict[str, Part.Shape] = {}
+    pin_parts: list[Part.Shape] = []
+    pin_y = 11.00
+
+    for idx, shaft_d in enumerate(p.pin_shaft_ds):
+        px = margin_x + idx * p.pin_pitch_x
+        lbl_str = f"{shaft_d:.1f}"
+        lbl = _make_text_solid(lbl_str, size=4.50, depth=p.label_depth + 0.20)
+        lbl.translate(FreeCAD.Vector(px, p.rail_d / 2.0, p.rail_h - p.label_depth))
+        rail = rail.cut(lbl)
+
+        tab = make_box(
+            px - p.tab_w / 2.0,
+            px + p.tab_w / 2.0,
+            p.rail_d - 0.20,
+            pin_y - p.head_th / 2.0 + 0.20,
+            0.0,
+            p.tab_h,
+        )
+        pin_local = _make_single_tweezer_pin(shaft_d, p)
+        pin_singles[lbl_str] = pin_local
+        pin_placed = pin_local.copy()
+        pin_placed.translate(FreeCAD.Vector(px, pin_y, 0.0))
+        pin_parts.append(tab.fuse(pin_placed))
+
+    combined = rail
+    for pp in pin_parts:
+        combined = combined.fuse(pp)
+    return combined, pin_singles
+
+
 def main() -> int:
     out_dir = Path(__file__).resolve().parent
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -551,15 +1073,15 @@ def main() -> int:
 
     doc = FreeCAD.newDocument("Enclosure_Test_Prints")
 
-    # 1. Existing Test Prints (v2 extended pin & rabbet ranges)
-    pin_socket_coupon = make_pin_socket_test_coupon(
+    # 1. Existing Test Prints (v3 extended 11-pin & 11-step dovetail ranges)
+    pin_socket_coupon = build_pin_socket_test_coupon(
         bore_radii=EXTENDED_BORE_RADII,
         pin_radii=EXTENDED_PIN_RADII,
         sock_depth=SOCK_DEPTH,
         pin_total_h=PI5_PCB_TH + PIN_ENGAGE,
     )
     example_stack = build_example_test_stack_plate()
-    combined_coupon = build_combined_fit_test_coupon()
+    combined_coupon, dt_wing_verify, dt_male_stubs = build_combined_fit_test_coupon()
 
     # 2. NEW Support-Free 3-Design Feet Test Kit
     feet_block = build_feet_pocket_test_block()
@@ -570,6 +1092,11 @@ def main() -> int:
     vesa_gauge = build_vesa_m4_slot_width_gauge()
     vesa_dual_jig = build_vesa_100mm_dual_ear_fit_jig()
 
+    # 4. NEW Flush Dovetail Locking-Pin Calibration Set
+    flush_socket_set = build_coupon_dovetail_socket_set(PARAMS)
+    flush_key_set, flush_key_locals = build_coupon_dovetail_key_set(PARAMS)
+    flush_pins_11x, flush_pin_singles = build_coupon_tweezer_pins_11x(PARAMS)
+
     printable_parts = [
         ("Pin_Socket_Fit_Test_Coupon", pin_socket_coupon),
         ("Example_Test_Set_Single_Stack", example_stack),
@@ -579,6 +1106,9 @@ def main() -> int:
         ("Feet_Test_Rigid_PLA_PETG_ABS", rigid_feet_plate),
         ("VESA_M4_Slot_Width_Gauge", vesa_gauge),
         ("VESA_100mm_Dual_Ear_Fit_Jig", vesa_dual_jig),
+        ("Coupon_Dovetail_Socket_Set", flush_socket_set),
+        ("Coupon_Dovetail_Key_Set", flush_key_set),
+        ("Coupon_Tweezer_Pins_11x", flush_pins_11x),
     ]
     step_objs = []
     for name, shp in printable_parts:
@@ -620,6 +1150,29 @@ def main() -> int:
     m4_jig_bot.translate(FreeCAD.Vector(108.00, 9.00, 0.0))
     doc.addObject("Part::Feature", "VESA_Jig_M4_Bot_Docked").Shape = m4_jig_bot
 
+    doc.addObject("Part::Feature", "Dovetail_Wing_Verify").Shape = dt_wing_verify
+    for name, stub_local in dt_male_stubs:
+        docked = stub_local.copy()
+        docked.translate(FreeCAD.Vector(DT_WING_W / 2.0, -DT_DX, 2.80))
+        doc.addObject("Part::Feature", name).Shape = docked
+
+    flush_wing_xs = [
+        PARAMS.wing_margin_x + PARAMS.wing_w / 2.0 + i * PARAMS.wing_pitch_x
+        for i in range(len(PARAMS.socket_bore_ds))
+    ]
+    flush_pin_labels = ("2.3", "2.5", "2.7")
+    for idx, (xc, pin_lbl) in enumerate(zip(flush_wing_xs, flush_pin_labels)):
+        key_docked = flush_key_locals[idx].copy()
+        key_docked.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), 90.0)
+        key_docked.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(0, 0, 1), 180.0)
+        key_docked.translate(FreeCAD.Vector(xc, PARAMS.key_tol_y, PARAMS.wing_stop_h + 0.02))
+        doc.addObject("Part::Feature", f"Flush_Key_{idx}_Docked").Shape = key_docked
+
+        pin_docked = flush_pin_singles[pin_lbl].copy()
+        pin_docked.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), 90.0)
+        pin_docked.translate(FreeCAD.Vector(xc, PARAMS.wing_dx + 0.02, PARAMS.socket_z))
+        doc.addObject("Part::Feature", f"Flush_Pin_{idx}_Docked").Shape = pin_docked
+
     doc.recompute()
 
     fcstd_path = out_dir / "Enclosure_Test_Prints.FCStd"
@@ -634,6 +1187,13 @@ def main() -> int:
         ["VESA_Jig_M4_Top_Docked", "VESA_100mm_Dual_Ear_Fit_Jig"],
         ["VESA_Jig_M4_Bot_Docked", "VESA_100mm_Dual_Ear_Fit_Jig"],
     ])
+    pairs.extend([[name, "Dovetail_Wing_Verify"] for name, _ in dt_male_stubs])
+    for idx in range(len(PARAMS.socket_bore_ds)):
+        pairs.extend([
+            [f"Flush_Key_{idx}_Docked", "Coupon_Dovetail_Socket_Set"],
+            [f"Flush_Pin_{idx}_Docked", "Coupon_Dovetail_Socket_Set"],
+            [f"Flush_Pin_{idx}_Docked", f"Flush_Key_{idx}_Docked"],
+        ])
     (out_dir / "verify_pairs.json").write_text(json.dumps(pairs, indent=2), encoding="utf-8")
 
     clearance_checks = [[name, "Feet_Pocket_Test_Block", 0.02] for name, _ in docked_feet]
@@ -642,6 +1202,15 @@ def main() -> int:
         ["VESA_Jig_M4_Top_Docked", "VESA_100mm_Dual_Ear_Fit_Jig", 0.14],
         ["VESA_Jig_M4_Bot_Docked", "VESA_100mm_Dual_Ear_Fit_Jig", 0.14],
     ])
+    dt_min_clearances = (0.25, 0.21, 0.18, 0.15, 0.12, 0.095, 0.05, 0.008)
+    for (name, _), min_clr in zip(dt_male_stubs, dt_min_clearances):
+        clearance_checks.append([name, "Dovetail_Wing_Verify", min_clr])
+    for idx in range(len(PARAMS.socket_bore_ds)):
+        clearance_checks.extend([
+            [f"Flush_Key_{idx}_Docked", "Coupon_Dovetail_Socket_Set", 0.02],
+            [f"Flush_Pin_{idx}_Docked", "Coupon_Dovetail_Socket_Set", 0.24],
+            [f"Flush_Pin_{idx}_Docked", f"Flush_Key_{idx}_Docked", 0.015],
+        ])
     (out_dir / "verify_clearance.json").write_text(json.dumps(clearance_checks, indent=2), encoding="utf-8")
 
     # Verify solid top floor skin above Bay 2 (0.90 mm skin) and Bay 3 (1.00 mm skin)

@@ -78,6 +78,125 @@
       "min_required_mm": 0.14,
       "actual_distance_mm": 0.15,
       "passed": true
+    },
+    {
+      "object_a": "Dovetail_Male_1_Docked",
+      "object_b": "Dovetail_Wing_Verify",
+      "min_required_mm": 0.25,
+      "actual_distance_mm": 0.26,
+      "passed": true
+    },
+    {
+      "object_a": "Dovetail_Male_2_Docked",
+      "object_b": "Dovetail_Wing_Verify",
+      "min_required_mm": 0.21,
+      "actual_distance_mm": 0.2228,
+      "passed": true
+    },
+    {
+      "object_a": "Dovetail_Male_3_Docked",
+      "object_b": "Dovetail_Wing_Verify",
+      "min_required_mm": 0.18,
+      "actual_distance_mm": 0.1857,
+      "passed": true
+    },
+    {
+      "object_a": "Dovetail_Male_4_Docked",
+      "object_b": "Dovetail_Wing_Verify",
+      "min_required_mm": 0.15,
+      "actual_distance_mm": 0.1578,
+      "passed": true
+    },
+    {
+      "object_a": "Dovetail_Male_5_Docked",
+      "object_b": "Dovetail_Wing_Verify",
+      "min_required_mm": 0.12,
+      "actual_distance_mm": 0.13,
+      "passed": true
+    },
+    {
+      "object_a": "Dovetail_Male_6_Docked",
+      "object_b": "Dovetail_Wing_Verify",
+      "min_required_mm": 0.095,
+      "actual_distance_mm": 0.1,
+      "passed": true
+    },
+    {
+      "object_a": "Dovetail_Male_7_Docked",
+      "object_b": "Dovetail_Wing_Verify",
+      "min_required_mm": 0.05,
+      "actual_distance_mm": 0.0557,
+      "passed": true
+    },
+    {
+      "object_a": "Dovetail_Male_8_Docked",
+      "object_b": "Dovetail_Wing_Verify",
+      "min_required_mm": 0.008,
+      "actual_distance_mm": 0.0093,
+      "passed": true
+    },
+    {
+      "object_a": "Flush_Key_0_Docked",
+      "object_b": "Coupon_Dovetail_Socket_Set",
+      "min_required_mm": 0.02,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "Flush_Pin_0_Docked",
+      "object_b": "Coupon_Dovetail_Socket_Set",
+      "min_required_mm": 0.24,
+      "actual_distance_mm": 0.25,
+      "passed": true
+    },
+    {
+      "object_a": "Flush_Pin_0_Docked",
+      "object_b": "Flush_Key_0_Docked",
+      "min_required_mm": 0.015,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "Flush_Key_1_Docked",
+      "object_b": "Coupon_Dovetail_Socket_Set",
+      "min_required_mm": 0.02,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "Flush_Pin_1_Docked",
+      "object_b": "Coupon_Dovetail_Socket_Set",
+      "min_required_mm": 0.24,
+      "actual_distance_mm": 0.25,
+      "passed": true
+    },
+    {
+      "object_a": "Flush_Pin_1_Docked",
+      "object_b": "Flush_Key_1_Docked",
+      "min_required_mm": 0.015,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "Flush_Key_2_Docked",
+      "object_b": "Coupon_Dovetail_Socket_Set",
+      "min_required_mm": 0.02,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "Flush_Pin_2_Docked",
+      "object_b": "Coupon_Dovetail_Socket_Set",
+      "min_required_mm": 0.24,
+      "actual_distance_mm": 0.25,
+      "passed": true
+    },
+    {
+      "object_a": "Flush_Pin_2_Docked",
+      "object_b": "Flush_Key_2_Docked",
+      "min_required_mm": 0.015,
+      "actual_distance_mm": 0.02,
+      "passed": true
     }
   ],
   "post_integrity_failures": [],
@@ -101,33 +220,129 @@
   "step_parity_checks": [
     {
       "name": "Combined_Enclosure_Fit_Test_Coupon",
-      "stl_bytes": 929284,
-      "step_bytes": 449385,
+      "stl_bytes": 1475384,
+      "step_bytes": 1068572,
       "step_valid": true,
-      "step_volume_mm3": 11114.0835,
+      "step_volume_mm3": 25410.0995,
       "stl_bbox": {
         "xmin": 0.0,
-        "xmax": 86.0,
-        "ymin": -3.1991,
+        "xmax": 116.0,
+        "ymin": -35.5,
         "ymax": 38.0,
         "zmin": 0.0,
         "zmax": 15.0,
-        "dx": 86.0,
-        "dy": 41.1991,
+        "dx": 116.0,
+        "dy": 73.5,
         "dz": 15.0
       },
       "step_bbox": {
         "xmin": 0.0,
-        "xmax": 86.0,
-        "ymin": -3.2,
+        "xmax": 116.0,
+        "ymin": -35.5,
         "ymax": 38.0,
         "zmin": 0.0,
         "zmax": 15.0,
-        "dx": 86.0,
-        "dy": 41.2,
+        "dx": 116.0,
+        "dy": 73.5,
         "dz": 15.0
       },
-      "max_bbox_delta_mm": 0.0009,
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Coupon_Dovetail_Key_Set",
+      "stl_bytes": 1511784,
+      "step_bytes": 761468,
+      "step_valid": true,
+      "step_volume_mm3": 2285.6643,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 43.2,
+        "ymin": -0.0,
+        "ymax": 20.0,
+        "zmin": -0.0,
+        "zmax": 4.7,
+        "dx": 43.2,
+        "dy": 20.0,
+        "dz": 4.7
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 43.2,
+        "ymin": -0.0,
+        "ymax": 20.0,
+        "zmin": -0.0,
+        "zmax": 4.7,
+        "dx": 43.2,
+        "dy": 20.0,
+        "dz": 4.7
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Coupon_Dovetail_Socket_Set",
+      "stl_bytes": 850384,
+      "step_bytes": 435036,
+      "step_valid": true,
+      "step_volume_mm3": 11543.5713,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 82.0,
+        "ymin": -5.4,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 20.0,
+        "dx": 82.0,
+        "dy": 10.4,
+        "dz": 20.0
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 82.0,
+        "ymin": -5.4,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 20.0,
+        "dx": 82.0,
+        "dy": 10.4,
+        "dz": 20.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Coupon_Tweezer_Pins_11x",
+      "stl_bytes": 3051684,
+      "step_bytes": 1753734,
+      "step_valid": true,
+      "step_volume_mm3": 1528.7145,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 112.0,
+        "ymin": 0.0,
+        "ymax": 12.5,
+        "zmin": 0.0,
+        "zmax": 8.5,
+        "dx": 112.0,
+        "dy": 12.5,
+        "dz": 8.5
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 112.0,
+        "ymin": 0.0,
+        "ymax": 12.5,
+        "zmin": 0.0,
+        "zmax": 8.5,
+        "dx": 112.0,
+        "dy": 12.5,
+        "dz": 8.5
+      },
+      "max_bbox_delta_mm": 0.0,
       "passed": true,
       "errors": []
     },
@@ -261,30 +476,30 @@
     },
     {
       "name": "Pin_Socket_Fit_Test_Coupon",
-      "stl_bytes": 894884,
-      "step_bytes": 203518,
+      "stl_bytes": 1380184,
+      "step_bytes": 343357,
       "step_valid": true,
-      "step_volume_mm3": 5863.5056,
+      "step_volume_mm3": 6309.665,
       "stl_bbox": {
         "xmin": 0.0,
         "xmax": 49.7,
-        "ymin": -13.1991,
+        "ymin": -22.1991,
         "ymax": 16.0,
         "zmin": 0.0,
         "zmax": 7.6,
         "dx": 49.7,
-        "dy": 29.1991,
+        "dy": 38.1991,
         "dz": 7.6
       },
       "step_bbox": {
         "xmin": 0.0,
         "xmax": 49.7,
-        "ymin": -13.2,
+        "ymin": -22.2,
         "ymax": 16.0,
         "zmin": 0.0,
         "zmax": 7.6,
         "dx": 49.7,
-        "dy": 29.2,
+        "dy": 38.2,
         "dz": 7.6
       },
       "max_bbox_delta_mm": 0.0009,
@@ -356,23 +571,44 @@
       "errors": []
     }
   ],
+  "conical_feature_failures": [],
+  "conical_feature_checks": [
+    {
+      "object": "Coupon_Dovetail_Socket_Set",
+      "cone_faces": 3,
+      "min_required": 1,
+      "passed": true
+    },
+    {
+      "object": "Coupon_Dovetail_Key_Set",
+      "cone_faces": 3,
+      "min_required": 1,
+      "passed": true
+    },
+    {
+      "object": "Coupon_Tweezer_Pins_11x",
+      "cone_faces": 17,
+      "min_required": 1,
+      "passed": true
+    }
+  ],
   "objects": [
     {
       "name": "Pin_Socket_Fit_Test_Coupon",
       "is_closed": true,
       "is_valid": true,
-      "volume_mm3": 5863.5056,
-      "faces": 165,
-      "edges": 411,
+      "volume_mm3": 6309.665,
+      "faces": 276,
+      "edges": 693,
       "bbox": {
         "xmin": 0.0,
         "xmax": 49.7,
-        "ymin": -13.2,
+        "ymin": -22.2,
         "ymax": 16.0,
         "zmin": 0.0,
         "zmax": 7.6,
         "dx": 49.7,
-        "dy": 29.2,
+        "dy": 38.2,
         "dz": 7.6
       }
     },
@@ -399,18 +635,18 @@
       "name": "Combined_Enclosure_Fit_Test_Coupon",
       "is_closed": true,
       "is_valid": true,
-      "volume_mm3": 11114.0835,
-      "faces": 369,
-      "edges": 959,
+      "volume_mm3": 25410.0995,
+      "faces": 854,
+      "edges": 2223,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 86.0,
-        "ymin": -3.2,
+        "xmax": 116.0,
+        "ymin": -35.5,
         "ymax": 38.0,
         "zmin": -0.0,
         "zmax": 15.0,
-        "dx": 86.0,
-        "dy": 41.2,
+        "dx": 116.0,
+        "dy": 73.5,
         "dz": 15.0
       }
     },
@@ -507,6 +743,63 @@
         "dx": 114.0,
         "dy": 18.0,
         "dz": 15.0
+      }
+    },
+    {
+      "name": "Coupon_Dovetail_Socket_Set",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 11543.5713,
+      "faces": 224,
+      "edges": 600,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 82.0,
+        "ymin": -5.4,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 20.0,
+        "dx": 82.0,
+        "dy": 10.4,
+        "dz": 20.0
+      }
+    },
+    {
+      "name": "Coupon_Dovetail_Key_Set",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 2285.6643,
+      "faces": 390,
+      "edges": 1053,
+      "bbox": {
+        "xmin": -0.0,
+        "xmax": 43.2,
+        "ymin": -0.0,
+        "ymax": 20.0,
+        "zmin": 0.0,
+        "zmax": 4.7,
+        "dx": 43.2,
+        "dy": 20.0,
+        "dz": 4.7
+      }
+    },
+    {
+      "name": "Coupon_Tweezer_Pins_11x",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1528.7145,
+      "faces": 1020,
+      "edges": 2558,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 112.0,
+        "ymin": 0.0,
+        "ymax": 12.5,
+        "zmin": 0.0,
+        "zmax": 8.5,
+        "dx": 112.0,
+        "dy": 12.5,
+        "dz": 8.5
       }
     },
     {
@@ -678,6 +971,291 @@
         "dx": 11.5,
         "dy": 11.5,
         "dz": 14.3
+      }
+    },
+    {
+      "name": "Dovetail_Wing_Verify",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1933.14,
+      "faces": 10,
+      "edges": 24,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 22.0,
+        "ymin": -5.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 22.0,
+        "dy": 8.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Dovetail_Male_1_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1382.9949,
+      "faces": 25,
+      "edges": 61,
+      "bbox": {
+        "xmin": 3.0,
+        "xmax": 19.0,
+        "ymin": -8.3,
+        "ymax": -0.3,
+        "zmin": 2.8,
+        "zmax": 17.8,
+        "dx": 16.0,
+        "dy": 8.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Dovetail_Male_2_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1389.564,
+      "faces": 29,
+      "edges": 73,
+      "bbox": {
+        "xmin": 3.0,
+        "xmax": 19.0,
+        "ymin": -8.275,
+        "ymax": -0.275,
+        "zmin": 2.8,
+        "zmax": 17.8,
+        "dx": 16.0,
+        "dy": 8.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Dovetail_Male_3_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1396.1332,
+      "faces": 33,
+      "edges": 85,
+      "bbox": {
+        "xmin": 3.0,
+        "xmax": 19.0,
+        "ymin": -8.25,
+        "ymax": -0.25,
+        "zmin": 2.8,
+        "zmax": 17.8,
+        "dx": 16.0,
+        "dy": 8.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Dovetail_Male_4_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1404.2034,
+      "faces": 37,
+      "edges": 97,
+      "bbox": {
+        "xmin": 3.0,
+        "xmax": 19.0,
+        "ymin": -8.2,
+        "ymax": -0.2,
+        "zmin": 2.8,
+        "zmax": 17.8,
+        "dx": 16.0,
+        "dy": 8.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Dovetail_Male_5_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1412.2736,
+      "faces": 41,
+      "edges": 109,
+      "bbox": {
+        "xmin": 3.0,
+        "xmax": 19.0,
+        "ymin": -8.15,
+        "ymax": -0.15,
+        "zmin": 2.8,
+        "zmax": 17.8,
+        "dx": 16.0,
+        "dy": 8.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Dovetail_Male_6_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1420.3437,
+      "faces": 45,
+      "edges": 121,
+      "bbox": {
+        "xmin": 3.0,
+        "xmax": 19.0,
+        "ymin": -8.1,
+        "ymax": -0.1,
+        "zmin": 2.8,
+        "zmax": 17.8,
+        "dx": 16.0,
+        "dy": 8.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Dovetail_Male_7_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1355.8117,
+      "faces": 29,
+      "edges": 73,
+      "bbox": {
+        "xmin": 3.0,
+        "xmax": 19.0,
+        "ymin": -8.1,
+        "ymax": -0.1,
+        "zmin": 2.8,
+        "zmax": 17.8,
+        "dx": 16.0,
+        "dy": 8.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Dovetail_Male_8_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1360.8797,
+      "faces": 33,
+      "edges": 85,
+      "bbox": {
+        "xmin": 3.0,
+        "xmax": 19.0,
+        "ymin": -8.1,
+        "ymax": -0.1,
+        "zmin": 2.8,
+        "zmax": 17.8,
+        "dx": 16.0,
+        "dy": 8.0,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "Flush_Key_0_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 764.0043,
+      "faces": 130,
+      "edges": 347,
+      "bbox": {
+        "xmin": 9.4,
+        "xmax": 20.6,
+        "ymin": 0.3,
+        "ymax": 5.0,
+        "zmin": 2.42,
+        "zmax": 22.42,
+        "dx": 11.2,
+        "dy": 4.7,
+        "dz": 20.0
+      }
+    },
+    {
+      "name": "Flush_Pin_0_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 48.3018,
+      "faces": 34,
+      "edges": 69,
+      "bbox": {
+        "xmin": 12.8,
+        "xmax": 17.2,
+        "ymin": -3.48,
+        "ymax": 5.02,
+        "zmin": 9.7,
+        "zmax": 12.7,
+        "dx": 4.4,
+        "dy": 8.5,
+        "dz": 3.0
+      }
+    },
+    {
+      "name": "Flush_Key_1_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 762.5824,
+      "faces": 110,
+      "edges": 293,
+      "bbox": {
+        "xmin": 35.4,
+        "xmax": 46.6,
+        "ymin": 0.3,
+        "ymax": 5.0,
+        "zmin": 2.42,
+        "zmax": 22.42,
+        "dx": 11.2,
+        "dy": 4.7,
+        "dz": 20.0
+      }
+    },
+    {
+      "name": "Flush_Pin_1_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 52.9894,
+      "faces": 34,
+      "edges": 69,
+      "bbox": {
+        "xmin": 38.8,
+        "xmax": 43.2,
+        "ymin": -3.48,
+        "ymax": 5.02,
+        "zmin": 9.7,
+        "zmax": 12.7,
+        "dx": 4.4,
+        "dy": 8.5,
+        "dz": 3.0
+      }
+    },
+    {
+      "name": "Flush_Key_2_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 759.0776,
+      "faces": 150,
+      "edges": 413,
+      "bbox": {
+        "xmin": 61.4,
+        "xmax": 72.6,
+        "ymin": 0.3,
+        "ymax": 5.0,
+        "zmin": 2.42,
+        "zmax": 22.42,
+        "dx": 11.2,
+        "dy": 4.7,
+        "dz": 20.0
+      }
+    },
+    {
+      "name": "Flush_Pin_2_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 58.0724,
+      "faces": 34,
+      "edges": 69,
+      "bbox": {
+        "xmin": 64.8,
+        "xmax": 69.2,
+        "ymin": -3.48,
+        "ymax": 5.02,
+        "zmin": 9.7,
+        "zmax": 12.7,
+        "dx": 4.4,
+        "dy": 8.5,
+        "dz": 3.0
       }
     }
   ]

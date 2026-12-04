@@ -26,7 +26,7 @@ def main() -> int:
     out_dir = proj / "renders"
     out_dir.mkdir(parents=True, exist_ok=True)
     try:
-        # 1. Existing Test Prints #1a & #1b (v2 extended 1.00..1.25 mm pin radii)
+        # 1. Existing Test Prints #1a & #1b (v3 extended 1.00..1.50 mm pin radii)
         ok1 = render_views._render_scene(
             doc,
             [
@@ -34,21 +34,21 @@ def main() -> int:
                 ("Example_Test_Set_Single_Stack", 56.0, 2.0, 0.0, "#2980b9", 0.96),
             ],
             out_dir / "render_01_pin_socket_and_stack.png",
-            "Pin/Socket Fit Coupon v2 (Dia 2.80-3.20 Bores + 2.00-2.50 Pins) & Single-Stack Test Set",
+            "Pin/Socket Fit Coupon v3 (Dia 2.80-3.20 Bores + 2.00-3.00 Pins) & Single-Stack Test Set",
             elev=32,
             azim=-60,
             figsize=(13, 8),
         )
 
-        # 2. Existing Test Print #2 (v2 5-step rabbet + 6-pin strip)
+        # 2. Existing Test Print #2 (v3 5-step rabbet + 11-pin strip + 11-step Y- dovetail)
         ok2 = render_views._render_scene(
             doc,
             [("Combined_Enclosure_Fit_Test_Coupon", 0.0, 0.0, 0.0, "#16a085", 0.96)],
             out_dir / "render_02_combined_enclosure_coupon.png",
-            "Combined Coupon v2: 5-Step Rabbet (1.75..2.10 mm) + 6-Pin Strip + Y- Dovetail",
+            "Combined Coupon v3: 5-Step Rabbet + 11-Pin Strip + 11-Step Y- Dovetail (11.20-12.20 mm)",
             elev=34,
             azim=-58,
-            figsize=(12, 9),
+            figsize=(13, 9),
         )
 
         # 3. NEW 3-Design Feet Test Kit (pocket block flipped upside-down to show pockets)
@@ -116,8 +116,48 @@ def main() -> int:
             figsize=(13, 9),
         )
 
-        print(f"Renders: r1={ok1}, r2={ok2}, r3={ok3}, r4={ok4}, r5={ok5}")
-        return 0 if all((ok1, ok2, ok3, ok4, ok5)) else 1
+        # 6. NEW Flush Dovetail Locking-Pin Calibration Set (print orientations)
+        ok6 = render_views._render_scene(
+            doc,
+            [
+                ("Coupon_Dovetail_Socket_Set", 0.0, 28.0, 0.0, "#2980b9", 0.96),
+                ("Coupon_Dovetail_Key_Set", 88.0, 18.0, 0.0, "#16a085", 0.96),
+                ("Coupon_Tweezer_Pins_11x", 0.0, 0.0, 0.0, "#d35400", 0.96),
+            ],
+            out_dir / "render_06_flush_dovetail_pin_kit.png",
+            "NEW Flush Dovetail Locking-Pin Kit: Socket Set (2.8/3.0/3.2) + Key Set (2.9/3.1/3.3) + 11x Pins",
+            elev=36,
+            azim=-60,
+            figsize=(13, 9),
+        )
+
+        # 7. Centerline Cutaway at X = 41.0 mm (Dia 3.00 socket + Dia 3.10 key + Dia 2.50 pin)
+        flush_cut_box = Part.makeBox(15.0, 20.0, 26.0, FreeCAD.Vector(41.0, -7.0, -1.0))
+        for src, dst in [
+            ("Coupon_Dovetail_Socket_Set", "Detail_Flush_Socket"),
+            ("Flush_Key_1_Docked", "Detail_Flush_Key"),
+            ("Flush_Pin_1_Docked", "Detail_Flush_Pin"),
+        ]:
+            shp = doc.getObject(src).Shape.common(flush_cut_box)
+            doc.addObject("Part::Feature", dst).Shape = shp
+        doc.recompute()
+
+        ok7 = render_views._render_scene(
+            doc,
+            [
+                ("Detail_Flush_Socket", 0.0, 0.0, 0.0, "#2980b9", 0.72),
+                ("Detail_Flush_Key", 0.0, 0.0, 0.0, "#16a085", 0.90),
+                ("Detail_Flush_Pin", 0.0, 0.0, 0.0, "#d35400", 0.98),
+            ],
+            out_dir / "render_07_flush_dovetail_pin_cutaway.png",
+            "Flush Dovetail Pin Cutaway (X = 41.0 mm): Dia 3.00 Socket | Dia 3.10 Key | Dia 2.50 Pin",
+            elev=14,
+            azim=-160,
+            figsize=(12, 8),
+        )
+
+        print(f"Renders: r1={ok1}, r2={ok2}, r3={ok3}, r4={ok4}, r5={ok5}, r6={ok6}, r7={ok7}")
+        return 0 if all((ok1, ok2, ok3, ok4, ok5, ok6, ok7)) else 1
     finally:
         FreeCAD.closeDocument(doc.Name)
 
