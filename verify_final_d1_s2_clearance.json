@@ -1,0 +1,27 @@
+[
+  [
+    "Final_D1_Key_Docked",
+    "Final_D1_Wing_Base",
+    0.015
+  ],
+  [
+    "Final_D1_Key_Docked",
+    "Final_D1_Lid_Asm_Docked",
+    0.16
+  ],
+  [
+    "Final_D1_CamPin_Base_Unlocked_Docked",
+    "Final_D1_Wing_Base",
+    0.015
+  ],
+  [
+    "Final_D1_CamPin_Base_Locked_Docked",
+    "Final_D1_Wing_Base",
+    0.015
+  ],
+  [
+    "Final_D1_CamPin_Lid_Locked_Docked",
+    "Final_D1_Lid_Asm_Docked",
+    0.015
+  ]
+]

@@ -1,0 +1,2704 @@
+{
+  "fcstd": "Mechanism_Eval_Suite.FCStd",
+  "passed": true,
+  "manifold_failures": [],
+  "collision_count": 0,
+  "collisions": [],
+  "port_failures": [],
+  "port_checks": [],
+  "flatness": {
+    "passed": true,
+    "base_zmin": null,
+    "expected_base_zmin": null,
+    "lid_zmax": null,
+    "expected_lid_zmax": null,
+    "failures": []
+  },
+  "clearance_failures": [],
+  "clearance_checks": [
+    {
+      "object_a": "D1_Key_Docked",
+      "object_b": "D1_Wing_Base",
+      "min_required_mm": 0.015,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "D1_Key_Docked",
+      "object_b": "D1_Lid_Asm_Docked",
+      "min_required_mm": 0.16,
+      "actual_distance_mm": 0.1671,
+      "passed": true
+    },
+    {
+      "object_a": "D2a_Key_Docked",
+      "object_b": "D2_Base_Asm_Docked",
+      "min_required_mm": 0.16,
+      "actual_distance_mm": 0.1671,
+      "passed": true
+    },
+    {
+      "object_a": "D2b_Key_Docked",
+      "object_b": "D2_Base_Asm_Docked",
+      "min_required_mm": 0.16,
+      "actual_distance_mm": 0.1671,
+      "passed": true
+    },
+    {
+      "object_a": "D2a_Key_Docked",
+      "object_b": "D2_Lid_Asm_Docked",
+      "min_required_mm": 0.16,
+      "actual_distance_mm": 0.1671,
+      "passed": true
+    },
+    {
+      "object_a": "D3_Key_Docked",
+      "object_b": "D3_Base_Asm_Docked",
+      "min_required_mm": 0.015,
+      "actual_distance_mm": 0.02,
+      "passed": true
+    },
+    {
+      "object_a": "D3_Key_Docked",
+      "object_b": "D3_Lid_Asm_Docked",
+      "min_required_mm": 0.16,
+      "actual_distance_mm": 0.1671,
+      "passed": true
+    },
+    {
+      "object_a": "D3_TaperPin_M1_Docked",
+      "object_b": "D3_Key_Docked",
+      "min_required_mm": 0.19,
+      "actual_distance_mm": 0.2,
+      "passed": true
+    },
+    {
+      "object_a": "S1_Plug_In_Gauge_285_Docked",
+      "object_b": "PCB_M25_Hole_Gauge",
+      "min_required_mm": 0.18,
+      "actual_distance_mm": 0.2,
+      "passed": true
+    },
+    {
+      "object_a": "S2_Plug_In_285_Check",
+      "object_b": "PCB_M25_Hole_Gauge",
+      "min_required_mm": 0.18,
+      "actual_distance_mm": 0.2,
+      "passed": true
+    },
+    {
+      "object_a": "S3_Plug3_In_285_Check",
+      "object_b": "PCB_M25_Hole_Gauge",
+      "min_required_mm": 0.18,
+      "actual_distance_mm": 0.2,
+      "passed": true
+    },
+    {
+      "object_a": "S1_Plug_Docked",
+      "object_b": "S1_Standoff3_Docked",
+      "min_required_mm": 0.04,
+      "actual_distance_mm": 0.1149,
+      "passed": true
+    },
+    {
+      "object_a": "S3_Standoff_Docked",
+      "object_b": "S3_Bar_Verify",
+      "min_required_mm": 0.45,
+      "actual_distance_mm": 0.5,
+      "passed": true
+    },
+    {
+      "object_a": "S3_Plug2_Docked",
+      "object_b": "S3_Standoff_Docked",
+      "min_required_mm": 0.1,
+      "actual_distance_mm": 0.2291,
+      "passed": true
+    }
+  ],
+  "post_integrity_failures": [],
+  "post_integrity_checks": [],
+  "step_parity_failures": [],
+  "step_parity_checks": [
+    {
+      "name": "Combined_Enclosure_Fit_Test_Coupon",
+      "stl_bytes": 1475384,
+      "step_bytes": 1068572,
+      "step_valid": true,
+      "step_volume_mm3": 25410.0995,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 116.0,
+        "ymin": -35.5,
+        "ymax": 38.0,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 116.0,
+        "dy": 73.5,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 116.0,
+        "ymin": -35.5,
+        "ymax": 38.0,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 116.0,
+        "dy": 73.5,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Coupon_Dovetail_Key_Set",
+      "stl_bytes": 1511784,
+      "step_bytes": 761468,
+      "step_valid": true,
+      "step_volume_mm3": 2285.6643,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 43.2,
+        "ymin": -0.0,
+        "ymax": 20.0,
+        "zmin": -0.0,
+        "zmax": 4.7,
+        "dx": 43.2,
+        "dy": 20.0,
+        "dz": 4.7
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 43.2,
+        "ymin": -0.0,
+        "ymax": 20.0,
+        "zmin": -0.0,
+        "zmax": 4.7,
+        "dx": 43.2,
+        "dy": 20.0,
+        "dz": 4.7
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Coupon_Dovetail_Socket_Set",
+      "stl_bytes": 850384,
+      "step_bytes": 435036,
+      "step_valid": true,
+      "step_volume_mm3": 11543.5713,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 82.0,
+        "ymin": -5.4,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 20.0,
+        "dx": 82.0,
+        "dy": 10.4,
+        "dz": 20.0
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 82.0,
+        "ymin": -5.4,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 20.0,
+        "dx": 82.0,
+        "dy": 10.4,
+        "dz": 20.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Coupon_Tweezer_Pins_11x",
+      "stl_bytes": 3051684,
+      "step_bytes": 1753734,
+      "step_valid": true,
+      "step_volume_mm3": 1528.7145,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 112.0,
+        "ymin": 0.0,
+        "ymax": 12.5,
+        "zmin": 0.0,
+        "zmax": 8.5,
+        "dx": 112.0,
+        "dy": 12.5,
+        "dz": 8.5
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 112.0,
+        "ymin": 0.0,
+        "ymax": 12.5,
+        "zmin": 0.0,
+        "zmax": 8.5,
+        "dx": 112.0,
+        "dy": 12.5,
+        "dz": 8.5
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D1_CamPin_N1",
+      "stl_bytes": 32284,
+      "step_bytes": 62654,
+      "step_valid": true,
+      "step_volume_mm3": 31.9502,
+      "stl_bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": 0.0,
+        "ymax": 8.2,
+        "zmin": 0.0,
+        "zmax": 1.6,
+        "dx": 5.0,
+        "dy": 8.2,
+        "dz": 1.6
+      },
+      "step_bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": -0.0,
+        "ymax": 8.2,
+        "zmin": -0.0,
+        "zmax": 1.6,
+        "dx": 5.0,
+        "dy": 8.2,
+        "dz": 1.6
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D1_CamPin_N2",
+      "stl_bytes": 57484,
+      "step_bytes": 64442,
+      "step_valid": true,
+      "step_volume_mm3": 32.343,
+      "stl_bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": 0.0,
+        "ymax": 8.45,
+        "zmin": 0.0,
+        "zmax": 1.6,
+        "dx": 5.0,
+        "dy": 8.45,
+        "dz": 1.6
+      },
+      "step_bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": -0.0,
+        "ymax": 8.45,
+        "zmin": -0.0,
+        "zmax": 1.6,
+        "dx": 5.0,
+        "dy": 8.45,
+        "dz": 1.6
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D1_CamPin_N3",
+      "stl_bytes": 82684,
+      "step_bytes": 66231,
+      "step_valid": true,
+      "step_volume_mm3": 32.7359,
+      "stl_bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": 0.0,
+        "ymax": 8.7,
+        "zmin": 0.0,
+        "zmax": 1.6,
+        "dx": 5.0,
+        "dy": 8.7,
+        "dz": 1.6
+      },
+      "step_bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": -0.0,
+        "ymax": 8.7,
+        "zmin": -0.0,
+        "zmax": 1.6,
+        "dx": 5.0,
+        "dy": 8.7,
+        "dz": 1.6
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D1_Key",
+      "stl_bytes": 152984,
+      "step_bytes": 98631,
+      "step_valid": true,
+      "step_volume_mm3": 1079.8523,
+      "stl_bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": 0.0,
+        "ymax": 27.58,
+        "zmin": 0.0,
+        "zmax": 4.7,
+        "dx": 11.2,
+        "dy": 27.58,
+        "dz": 4.7
+      },
+      "step_bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": -0.0,
+        "ymax": 27.58,
+        "zmin": -0.0,
+        "zmax": 4.7,
+        "dx": 11.2,
+        "dy": 27.58,
+        "dz": 4.7
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D1_Wing_Base",
+      "stl_bytes": 111884,
+      "step_bytes": 255072,
+      "step_valid": true,
+      "step_volume_mm3": 4044.8873,
+      "stl_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D1_Wing_Lid",
+      "stl_bytes": 111684,
+      "step_bytes": 263566,
+      "step_valid": true,
+      "step_volume_mm3": 3895.8473,
+      "stl_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -0.0,
+        "ymax": 23.35,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": 0.0,
+        "ymax": 23.35,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D2_Wing_Base",
+      "stl_bytes": 117984,
+      "step_bytes": 263580,
+      "step_valid": true,
+      "step_volume_mm3": 3851.2461,
+      "stl_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D2_Wing_Lid",
+      "stl_bytes": 117984,
+      "step_bytes": 273389,
+      "step_valid": true,
+      "step_volume_mm3": 3731.2461,
+      "stl_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": 0.0,
+        "ymax": 23.35,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": 0.0,
+        "ymax": 23.35,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D2a_Key_SoftDetent",
+      "stl_bytes": 232484,
+      "step_bytes": 215087,
+      "step_valid": true,
+      "step_volume_mm3": 964.9001,
+      "stl_bbox": {
+        "xmin": -5.7,
+        "xmax": 5.7,
+        "ymin": 0.0,
+        "ymax": 27.58,
+        "zmin": 0.0,
+        "zmax": 5.8,
+        "dx": 11.4,
+        "dy": 27.58,
+        "dz": 5.8
+      },
+      "step_bbox": {
+        "xmin": -5.7,
+        "xmax": 5.7,
+        "ymin": -0.0,
+        "ymax": 27.58,
+        "zmin": 0.0,
+        "zmax": 5.8,
+        "dx": 11.4,
+        "dy": 27.58,
+        "dz": 5.8
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D2b_Key_PositiveLock",
+      "stl_bytes": 219084,
+      "step_bytes": 224342,
+      "step_valid": true,
+      "step_volume_mm3": 779.8589,
+      "stl_bbox": {
+        "xmin": -5.7,
+        "xmax": 5.7,
+        "ymin": 0.0,
+        "ymax": 27.58,
+        "zmin": 0.0,
+        "zmax": 5.8,
+        "dx": 11.4,
+        "dy": 27.58,
+        "dz": 5.8
+      },
+      "step_bbox": {
+        "xmin": -5.7,
+        "xmax": 5.7,
+        "ymin": -0.0,
+        "ymax": 27.58,
+        "zmin": 0.0,
+        "zmax": 5.8,
+        "dx": 11.4,
+        "dy": 27.58,
+        "dz": 5.8
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D3_Key",
+      "stl_bytes": 292084,
+      "step_bytes": 136479,
+      "step_valid": true,
+      "step_volume_mm3": 1041.0944,
+      "stl_bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": 0.0,
+        "ymax": 27.58,
+        "zmin": 0.0,
+        "zmax": 4.7,
+        "dx": 11.2,
+        "dy": 27.58,
+        "dz": 4.7
+      },
+      "step_bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": -0.0,
+        "ymax": 27.58,
+        "zmin": -0.0,
+        "zmax": 4.7,
+        "dx": 11.2,
+        "dy": 27.58,
+        "dz": 4.7
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D3_TaperPin_M1",
+      "stl_bytes": 205384,
+      "step_bytes": 29867,
+      "step_valid": true,
+      "step_volume_mm3": 54.65,
+      "stl_bbox": {
+        "xmin": -2.1995,
+        "xmax": 2.2,
+        "ymin": -1.5,
+        "ymax": 1.5,
+        "zmin": 0.0,
+        "zmax": 8.9,
+        "dx": 4.3995,
+        "dy": 3.0,
+        "dz": 8.9
+      },
+      "step_bbox": {
+        "xmin": -2.2,
+        "xmax": 2.2,
+        "ymin": -1.5,
+        "ymax": 1.5,
+        "zmin": 0.0,
+        "zmax": 8.9,
+        "dx": 4.4,
+        "dy": 3.0,
+        "dz": 8.9
+      },
+      "max_bbox_delta_mm": 0.0005,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D3_TaperPin_M2",
+      "stl_bytes": 228784,
+      "step_bytes": 36009,
+      "step_valid": true,
+      "step_volume_mm3": 57.2422,
+      "stl_bbox": {
+        "xmin": -2.1995,
+        "xmax": 2.2,
+        "ymin": -1.5,
+        "ymax": 1.5,
+        "zmin": 0.0,
+        "zmax": 8.9,
+        "dx": 4.3995,
+        "dy": 3.0,
+        "dz": 8.9
+      },
+      "step_bbox": {
+        "xmin": -2.2,
+        "xmax": 2.2,
+        "ymin": -1.5,
+        "ymax": 1.5,
+        "zmin": 0.0,
+        "zmax": 8.9,
+        "dx": 4.4,
+        "dy": 3.0,
+        "dz": 8.9
+      },
+      "max_bbox_delta_mm": 0.0005,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D3_TaperPin_M3",
+      "stl_bytes": 248484,
+      "step_bytes": 35177,
+      "step_valid": true,
+      "step_volume_mm3": 59.9491,
+      "stl_bbox": {
+        "xmin": -2.1995,
+        "xmax": 2.2,
+        "ymin": -1.5,
+        "ymax": 1.5,
+        "zmin": 0.0,
+        "zmax": 8.9,
+        "dx": 4.3995,
+        "dy": 3.0,
+        "dz": 8.9
+      },
+      "step_bbox": {
+        "xmin": -2.2,
+        "xmax": 2.2,
+        "ymin": -1.5,
+        "ymax": 1.5,
+        "zmin": 0.0,
+        "zmax": 8.9,
+        "dx": 4.4,
+        "dy": 3.0,
+        "dz": 8.9
+      },
+      "max_bbox_delta_mm": 0.0005,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D3_Wing_Base",
+      "stl_bytes": 275584,
+      "step_bytes": 330565,
+      "step_valid": true,
+      "step_volume_mm3": 4093.5667,
+      "stl_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "D3_Wing_Lid",
+      "stl_bytes": 276284,
+      "step_bytes": 339174,
+      "step_valid": true,
+      "step_volume_mm3": 3936.9667,
+      "stl_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": 0.0,
+        "ymax": 23.35,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": 0.0,
+        "ymax": 23.35,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Example_Test_Set_Single_Stack",
+      "stl_bytes": 403484,
+      "step_bytes": 26181,
+      "step_valid": true,
+      "step_volume_mm3": 1109.5319,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 36.8,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 20.7,
+        "dx": 36.8,
+        "dy": 14.0,
+        "dz": 20.7
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 36.8,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": -0.0,
+        "zmax": 20.7,
+        "dx": 36.8,
+        "dy": 14.0,
+        "dz": 20.7
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Feet_Pocket_Test_Block",
+      "stl_bytes": 151384,
+      "step_bytes": 49595,
+      "step_valid": true,
+      "step_volume_mm3": 3679.3739,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 56.0,
+        "ymin": 0.0,
+        "ymax": 22.0,
+        "zmin": 0.0,
+        "zmax": 4.8,
+        "dx": 56.0,
+        "dy": 22.0,
+        "dz": 4.8
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 56.0,
+        "ymin": 0.0,
+        "ymax": 22.0,
+        "zmin": -0.0,
+        "zmax": 4.8,
+        "dx": 56.0,
+        "dy": 22.0,
+        "dz": 4.8
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Feet_Test_Rigid_PLA_PETG_ABS",
+      "stl_bytes": 228784,
+      "step_bytes": 98216,
+      "step_valid": true,
+      "step_volume_mm3": 706.6617,
+      "stl_bbox": {
+        "xmin": -5.0,
+        "xmax": 34.925,
+        "ymin": -5.0,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 39.925,
+        "dy": 10.0,
+        "dz": 6.45
+      },
+      "step_bbox": {
+        "xmin": -5.0,
+        "xmax": 34.925,
+        "ymin": -5.0,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 39.925,
+        "dy": 10.0,
+        "dz": 6.45
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Feet_Test_TPU_95A",
+      "stl_bytes": 237084,
+      "step_bytes": 48234,
+      "step_valid": true,
+      "step_volume_mm3": 785.6347,
+      "stl_bbox": {
+        "xmin": -5.0,
+        "xmax": 35.05,
+        "ymin": -5.0984,
+        "ymax": 5.0984,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 40.05,
+        "dy": 10.1968,
+        "dz": 6.45
+      },
+      "step_bbox": {
+        "xmin": -5.0,
+        "xmax": 35.05,
+        "ymin": -5.1,
+        "ymax": 5.1,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 40.05,
+        "dy": 10.2,
+        "dz": 6.45
+      },
+      "max_bbox_delta_mm": 0.0032,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "PCB_M25_Hole_Gauge",
+      "stl_bytes": 974584,
+      "step_bytes": 518470,
+      "step_valid": true,
+      "step_volume_mm3": 913.0471,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 40.0,
+        "ymin": 0.0,
+        "ymax": 16.0,
+        "zmin": 0.0,
+        "zmax": 1.5,
+        "dx": 40.0,
+        "dy": 16.0,
+        "dz": 1.5
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 40.0,
+        "ymin": 0.0,
+        "ymax": 16.0,
+        "zmin": 0.0,
+        "zmax": 1.5,
+        "dx": 40.0,
+        "dy": 16.0,
+        "dz": 1.5
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Pin_Socket_Fit_Test_Coupon",
+      "stl_bytes": 1380184,
+      "step_bytes": 343357,
+      "step_valid": true,
+      "step_volume_mm3": 6309.665,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 49.7,
+        "ymin": -22.1991,
+        "ymax": 16.0,
+        "zmin": 0.0,
+        "zmax": 7.6,
+        "dx": 49.7,
+        "dy": 38.1991,
+        "dz": 7.6
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 49.7,
+        "ymin": -22.2,
+        "ymax": 16.0,
+        "zmin": 0.0,
+        "zmax": 7.6,
+        "dx": 49.7,
+        "dy": 38.2,
+        "dz": 7.6
+      },
+      "max_bbox_delta_mm": 0.0009,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S1_Base_Bar",
+      "stl_bytes": 789784,
+      "step_bytes": 371695,
+      "step_valid": true,
+      "step_volume_mm3": 1930.0296,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 44.0,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 44.0,
+        "dy": 14.0,
+        "dz": 8.4
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 44.0,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 44.0,
+        "dy": 14.0,
+        "dz": 8.4
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S1_Plug",
+      "stl_bytes": 317384,
+      "step_bytes": 89172,
+      "step_valid": true,
+      "step_volume_mm3": 69.4214,
+      "stl_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.7991,
+        "ymax": 2.7991,
+        "zmin": 0.0,
+        "zmax": 7.8,
+        "dx": 5.6,
+        "dy": 5.5983,
+        "dz": 7.8
+      },
+      "step_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.8,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.8
+      },
+      "max_bbox_delta_mm": 0.0017,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S1_Standoff_1",
+      "stl_bytes": 277784,
+      "step_bytes": 55776,
+      "step_valid": true,
+      "step_volume_mm3": 398.5635,
+      "stl_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -2.9992,
+        "ymax": 2.9993,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 5.9984,
+        "dz": 20.8
+      },
+      "step_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      },
+      "max_bbox_delta_mm": 0.0016,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S1_Standoff_2",
+      "stl_bytes": 275584,
+      "step_bytes": 62288,
+      "step_valid": true,
+      "step_volume_mm3": 397.584,
+      "stl_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 2.9998,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 5.9998,
+        "dz": 20.8
+      },
+      "step_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      },
+      "max_bbox_delta_mm": 0.0002,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S1_Standoff_3",
+      "stl_bytes": 274484,
+      "step_bytes": 67720,
+      "step_valid": true,
+      "step_volume_mm3": 396.6429,
+      "stl_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -2.9992,
+        "ymax": 2.9998,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 5.9989,
+        "dz": 20.8
+      },
+      "step_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      },
+      "max_bbox_delta_mm": 0.0011,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S2_Base_Bar",
+      "stl_bytes": 981884,
+      "step_bytes": 472447,
+      "step_valid": true,
+      "step_volume_mm3": 1907.4123,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 44.0,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 44.0,
+        "dy": 14.0,
+        "dz": 8.4
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 44.0,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 44.0,
+        "dy": 14.0,
+        "dz": 8.4
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S2_Plug",
+      "stl_bytes": 388584,
+      "step_bytes": 124333,
+      "step_valid": true,
+      "step_volume_mm3": 68.0181,
+      "stl_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.7991,
+        "ymax": 2.7991,
+        "zmin": 0.0,
+        "zmax": 7.8,
+        "dx": 5.6,
+        "dy": 5.5983,
+        "dz": 7.8
+      },
+      "step_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.8,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.8
+      },
+      "max_bbox_delta_mm": 0.0017,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S2_Standoff_1",
+      "stl_bytes": 311584,
+      "step_bytes": 117289,
+      "step_valid": true,
+      "step_volume_mm3": 391.7306,
+      "stl_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -2.9992,
+        "ymax": 2.9997,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 5.9988,
+        "dz": 20.8
+      },
+      "step_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": -0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      },
+      "max_bbox_delta_mm": 0.0012,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S2_Standoff_2",
+      "stl_bytes": 309084,
+      "step_bytes": 125305,
+      "step_valid": true,
+      "step_volume_mm3": 391.0399,
+      "stl_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 2.9997,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 5.9997,
+        "dz": 20.8
+      },
+      "step_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": -0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      },
+      "max_bbox_delta_mm": 0.0003,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S2_Standoff_3",
+      "stl_bytes": 305084,
+      "step_bytes": 127749,
+      "step_valid": true,
+      "step_volume_mm3": 390.767,
+      "stl_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -2.9992,
+        "ymax": 2.9997,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 5.9988,
+        "dz": 20.8
+      },
+      "step_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": -0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      },
+      "max_bbox_delta_mm": 0.0012,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S3_Base_Bar",
+      "stl_bytes": 552484,
+      "step_bytes": 213402,
+      "step_valid": true,
+      "step_volume_mm3": 1312.3816,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 30.0,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 30.0,
+        "dy": 14.0,
+        "dz": 8.4
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 30.0,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 30.0,
+        "dy": 14.0,
+        "dz": 8.4
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S3_Plug_1",
+      "stl_bytes": 201484,
+      "step_bytes": 8010,
+      "step_valid": true,
+      "step_volume_mm3": 63.5864,
+      "stl_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.7991,
+        "ymax": 2.7991,
+        "zmin": 0.0,
+        "zmax": 7.5,
+        "dx": 5.6,
+        "dy": 5.5983,
+        "dz": 7.5
+      },
+      "step_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.5,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.5
+      },
+      "max_bbox_delta_mm": 0.0017,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S3_Plug_2",
+      "stl_bytes": 226684,
+      "step_bytes": 9753,
+      "step_valid": true,
+      "step_volume_mm3": 64.8916,
+      "stl_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.7991,
+        "ymax": 2.7991,
+        "zmin": 0.0,
+        "zmax": 7.5,
+        "dx": 5.6,
+        "dy": 5.5983,
+        "dz": 7.5
+      },
+      "step_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.5,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.5
+      },
+      "max_bbox_delta_mm": 0.0017,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S3_Plug_3",
+      "stl_bytes": 245584,
+      "step_bytes": 11480,
+      "step_valid": true,
+      "step_volume_mm3": 66.2833,
+      "stl_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.7991,
+        "ymax": 2.7991,
+        "zmin": 0.0,
+        "zmax": 7.5,
+        "dx": 5.6,
+        "dy": 5.5983,
+        "dz": 7.5
+      },
+      "step_bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.5,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.5
+      },
+      "max_bbox_delta_mm": 0.0017,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "S3_Standoff",
+      "stl_bytes": 277084,
+      "step_bytes": 12750,
+      "step_valid": true,
+      "step_volume_mm3": 417.7322,
+      "stl_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -2.9991,
+        "ymax": 2.9991,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 5.9981,
+        "dz": 20.8
+      },
+      "step_bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      },
+      "max_bbox_delta_mm": 0.0019,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "VESA_100mm_Dual_Ear_Fit_Jig",
+      "stl_bytes": 29884,
+      "step_bytes": 41612,
+      "step_valid": true,
+      "step_volume_mm3": 6540.0211,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 114.0,
+        "ymin": 0.0,
+        "ymax": 18.0,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 114.0,
+        "dy": 18.0,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 114.0,
+        "ymin": -0.0,
+        "ymax": 18.0,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 114.0,
+        "dy": 18.0,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "VESA_M4_Slot_Width_Gauge",
+      "stl_bytes": 48284,
+      "step_bytes": 80903,
+      "step_valid": true,
+      "step_volume_mm3": 3410.436,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 54.0,
+        "ymin": 0.0,
+        "ymax": 15.0,
+        "zmin": 0.0,
+        "zmax": 14.0,
+        "dx": 54.0,
+        "dy": 15.0,
+        "dz": 14.0
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 54.0,
+        "ymin": 0.0,
+        "ymax": 15.0,
+        "zmin": 0.0,
+        "zmax": 14.0,
+        "dx": 54.0,
+        "dy": 15.0,
+        "dz": 14.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "conical_feature_failures": [],
+  "conical_feature_checks": [
+    {
+      "object": "S1_Standoff_1",
+      "cone_faces": 6,
+      "min_required": 2,
+      "passed": true
+    },
+    {
+      "object": "S1_Standoff_2",
+      "cone_faces": 6,
+      "min_required": 2,
+      "passed": true
+    },
+    {
+      "object": "S1_Standoff_3",
+      "cone_faces": 6,
+      "min_required": 2,
+      "passed": true
+    },
+    {
+      "object": "S2_Standoff_1",
+      "cone_faces": 15,
+      "min_required": 2,
+      "passed": true
+    },
+    {
+      "object": "S2_Standoff_2",
+      "cone_faces": 15,
+      "min_required": 2,
+      "passed": true
+    },
+    {
+      "object": "S2_Standoff_3",
+      "cone_faces": 15,
+      "min_required": 2,
+      "passed": true
+    },
+    {
+      "object": "S3_Standoff",
+      "cone_faces": 4,
+      "min_required": 2,
+      "passed": true
+    },
+    {
+      "object": "S1_Standoff3_Docked",
+      "cone_faces": 6,
+      "min_required": 2,
+      "passed": true
+    },
+    {
+      "object": "S2_Standoff3_Docked",
+      "cone_faces": 15,
+      "min_required": 2,
+      "passed": true
+    },
+    {
+      "object": "S3_Standoff_Docked",
+      "cone_faces": 4,
+      "min_required": 2,
+      "passed": true
+    }
+  ],
+  "objects": [
+    {
+      "name": "D1_Wing_Base",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 4044.8873,
+      "faces": 177,
+      "edges": 457,
+      "bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D1_Wing_Lid",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3895.8473,
+      "faces": 177,
+      "edges": 456,
+      "bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": 0.0,
+        "ymax": 23.35,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D1_Key",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1079.8523,
+      "faces": 64,
+      "edges": 171,
+      "bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": -0.0,
+        "ymax": 27.58,
+        "zmin": -0.0,
+        "zmax": 4.7,
+        "dx": 11.2,
+        "dy": 27.58,
+        "dz": 4.7
+      }
+    },
+    {
+      "name": "D1_CamPin_N1",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 31.9502,
+      "faces": 52,
+      "edges": 123,
+      "bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": 0.0,
+        "ymax": 8.2,
+        "zmin": -0.0,
+        "zmax": 1.6,
+        "dx": 5.0,
+        "dy": 8.2,
+        "dz": 1.6
+      }
+    },
+    {
+      "name": "D1_CamPin_N2",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 32.343,
+      "faces": 54,
+      "edges": 126,
+      "bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": 0.0,
+        "ymax": 8.45,
+        "zmin": -0.0,
+        "zmax": 1.6,
+        "dx": 5.0,
+        "dy": 8.45,
+        "dz": 1.6
+      }
+    },
+    {
+      "name": "D1_CamPin_N3",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 32.7359,
+      "faces": 56,
+      "edges": 129,
+      "bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": 0.0,
+        "ymax": 8.7,
+        "zmin": -0.0,
+        "zmax": 1.6,
+        "dx": 5.0,
+        "dy": 8.7,
+        "dz": 1.6
+      }
+    },
+    {
+      "name": "D2_Wing_Base",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3851.2461,
+      "faces": 172,
+      "edges": 463,
+      "bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D2_Wing_Lid",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3731.2461,
+      "faces": 173,
+      "edges": 464,
+      "bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": 0.0,
+        "ymax": 23.35,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D2a_Key_SoftDetent",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 964.9001,
+      "faces": 127,
+      "edges": 342,
+      "bbox": {
+        "xmin": -5.7,
+        "xmax": 5.7,
+        "ymin": -0.0,
+        "ymax": 27.58,
+        "zmin": 0.0,
+        "zmax": 5.8,
+        "dx": 11.4,
+        "dy": 27.58,
+        "dz": 5.8
+      }
+    },
+    {
+      "name": "D2b_Key_PositiveLock",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 779.8589,
+      "faces": 148,
+      "edges": 388,
+      "bbox": {
+        "xmin": -5.7,
+        "xmax": 5.7,
+        "ymin": -0.0,
+        "ymax": 27.58,
+        "zmin": 0.0,
+        "zmax": 5.8,
+        "dx": 11.4,
+        "dy": 27.58,
+        "dz": 5.8
+      }
+    },
+    {
+      "name": "D3_Wing_Base",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 4093.5667,
+      "faces": 208,
+      "edges": 565,
+      "bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D3_Wing_Lid",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3936.9667,
+      "faces": 207,
+      "edges": 561,
+      "bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": 0.0,
+        "ymax": 23.35,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D3_Key",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1041.0944,
+      "faces": 81,
+      "edges": 219,
+      "bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": -0.0,
+        "ymax": 27.58,
+        "zmin": -0.0,
+        "zmax": 4.7,
+        "dx": 11.2,
+        "dy": 27.58,
+        "dz": 4.7
+      }
+    },
+    {
+      "name": "D3_TaperPin_M1",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 54.65,
+      "faces": 30,
+      "edges": 58,
+      "bbox": {
+        "xmin": -2.2,
+        "xmax": 2.2,
+        "ymin": -1.5,
+        "ymax": 1.5,
+        "zmin": 0.0,
+        "zmax": 8.9,
+        "dx": 4.4,
+        "dy": 3.0,
+        "dz": 8.9
+      }
+    },
+    {
+      "name": "D3_TaperPin_M2",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 57.2422,
+      "faces": 34,
+      "edges": 72,
+      "bbox": {
+        "xmin": -2.2,
+        "xmax": 2.2,
+        "ymin": -1.5,
+        "ymax": 1.5,
+        "zmin": 0.0,
+        "zmax": 8.9,
+        "dx": 4.4,
+        "dy": 3.0,
+        "dz": 8.9
+      }
+    },
+    {
+      "name": "D3_TaperPin_M3",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 59.9491,
+      "faces": 36,
+      "edges": 68,
+      "bbox": {
+        "xmin": -2.2,
+        "xmax": 2.2,
+        "ymin": -1.5,
+        "ymax": 1.5,
+        "zmin": 0.0,
+        "zmax": 8.9,
+        "dx": 4.4,
+        "dy": 3.0,
+        "dz": 8.9
+      }
+    },
+    {
+      "name": "PCB_M25_Hole_Gauge",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 913.0471,
+      "faces": 246,
+      "edges": 684,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 40.0,
+        "ymin": 0.0,
+        "ymax": 16.0,
+        "zmin": 0.0,
+        "zmax": 1.5,
+        "dx": 40.0,
+        "dy": 16.0,
+        "dz": 1.5
+      }
+    },
+    {
+      "name": "S1_Base_Bar",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1930.0296,
+      "faces": 202,
+      "edges": 496,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 44.0,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 44.0,
+        "dy": 14.0,
+        "dz": 8.4
+      }
+    },
+    {
+      "name": "S1_Standoff_1",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 398.5635,
+      "faces": 38,
+      "edges": 78,
+      "bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S1_Standoff_2",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 397.584,
+      "faces": 42,
+      "edges": 90,
+      "bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S1_Standoff_3",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 396.6429,
+      "faces": 46,
+      "edges": 102,
+      "bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S1_Plug",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 69.4214,
+      "faces": 47,
+      "edges": 124,
+      "bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.8,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.8
+      }
+    },
+    {
+      "name": "S2_Base_Bar",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1907.4119,
+      "faces": 225,
+      "edges": 624,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 44.0,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 44.0,
+        "dy": 14.0,
+        "dz": 8.4
+      }
+    },
+    {
+      "name": "S2_Standoff_1",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 391.7306,
+      "faces": 52,
+      "edges": 138,
+      "bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": -0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S2_Standoff_2",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 391.0399,
+      "faces": 57,
+      "edges": 153,
+      "bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": -0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S2_Standoff_3",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 390.767,
+      "faces": 59,
+      "edges": 159,
+      "bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": -0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S2_Plug",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 68.0181,
+      "faces": 63,
+      "edges": 169,
+      "bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": -0.0,
+        "zmax": 7.8,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.8
+      }
+    },
+    {
+      "name": "S3_Base_Bar",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1312.3816,
+      "faces": 109,
+      "edges": 293,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 30.0,
+        "ymin": 0.0,
+        "ymax": 14.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 30.0,
+        "dy": 14.0,
+        "dz": 8.4
+      }
+    },
+    {
+      "name": "S3_Standoff",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 417.7322,
+      "faces": 13,
+      "edges": 20,
+      "bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 20.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S3_Plug_1",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 63.5864,
+      "faces": 8,
+      "edges": 11,
+      "bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.5,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.5
+      }
+    },
+    {
+      "name": "S3_Plug_2",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 64.8916,
+      "faces": 10,
+      "edges": 14,
+      "bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.5,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.5
+      }
+    },
+    {
+      "name": "S3_Plug_3",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 66.2833,
+      "faces": 12,
+      "edges": 17,
+      "bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.5,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.5
+      }
+    },
+    {
+      "name": "D1_Lid_Asm_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3895.8473,
+      "faces": 177,
+      "edges": 456,
+      "bbox": {
+        "xmin": -13.0,
+        "xmax": 13.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 15.0,
+        "zmax": 30.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D1_Key_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1079.8523,
+      "faces": 64,
+      "edges": 171,
+      "bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": 0.3,
+        "ymax": 5.0,
+        "zmin": 2.42,
+        "zmax": 30.0,
+        "dx": 11.2,
+        "dy": 4.7,
+        "dz": 27.58
+      }
+    },
+    {
+      "name": "D1_CamPin_N2_Unlocked_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 32.343,
+      "faces": 54,
+      "edges": 126,
+      "bbox": {
+        "xmin": -0.8,
+        "xmax": 0.8,
+        "ymin": -3.55,
+        "ymax": 4.9,
+        "zmin": 6.2,
+        "zmax": 11.2,
+        "dx": 1.6,
+        "dy": 8.45,
+        "dz": 5.0
+      }
+    },
+    {
+      "name": "D1_CamPin_N2_Locked_IntCheck",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 32.343,
+      "faces": 54,
+      "edges": 126,
+      "bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": -3.77,
+        "ymax": 4.68,
+        "zmin": 7.9,
+        "zmax": 9.5,
+        "dx": 5.0,
+        "dy": 8.45,
+        "dz": 1.6
+      }
+    },
+    {
+      "name": "D1_CamPin_N3_Locked_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 32.7359,
+      "faces": 56,
+      "edges": 129,
+      "bbox": {
+        "xmin": -2.5,
+        "xmax": 2.5,
+        "ymin": -3.8,
+        "ymax": 4.9,
+        "zmin": 21.7,
+        "zmax": 23.3,
+        "dx": 5.0,
+        "dy": 8.7,
+        "dz": 1.6
+      }
+    },
+    {
+      "name": "D2_Lid_Asm_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3731.2461,
+      "faces": 173,
+      "edges": 464,
+      "bbox": {
+        "xmin": 37.0,
+        "xmax": 63.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 15.0,
+        "zmax": 30.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D2a_Key_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 964.9001,
+      "faces": 127,
+      "edges": 342,
+      "bbox": {
+        "xmin": 44.3,
+        "xmax": 55.7,
+        "ymin": -0.8,
+        "ymax": 5.0,
+        "zmin": 2.67,
+        "zmax": 30.25,
+        "dx": 11.4,
+        "dy": 5.8,
+        "dz": 27.58
+      }
+    },
+    {
+      "name": "D2b_Key_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 779.8589,
+      "faces": 148,
+      "edges": 388,
+      "bbox": {
+        "xmin": 44.3,
+        "xmax": 55.7,
+        "ymin": -0.8,
+        "ymax": 5.0,
+        "zmin": 2.67,
+        "zmax": 30.25,
+        "dx": 11.4,
+        "dy": 5.8,
+        "dz": 27.58
+      }
+    },
+    {
+      "name": "D3_Lid_Asm_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3936.9667,
+      "faces": 207,
+      "edges": 561,
+      "bbox": {
+        "xmin": 87.0,
+        "xmax": 113.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 15.0,
+        "zmax": 30.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D3_Key_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1041.0944,
+      "faces": 81,
+      "edges": 219,
+      "bbox": {
+        "xmin": 94.4,
+        "xmax": 105.6,
+        "ymin": 0.3,
+        "ymax": 5.0,
+        "zmin": 2.42,
+        "zmax": 30.0,
+        "dx": 11.2,
+        "dy": 4.7,
+        "dz": 27.58
+      }
+    },
+    {
+      "name": "D3_TaperPin_M1_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 54.65,
+      "faces": 30,
+      "edges": 58,
+      "bbox": {
+        "xmin": 97.8,
+        "xmax": 102.2,
+        "ymin": -3.9,
+        "ymax": 5.0,
+        "zmin": 7.2,
+        "zmax": 10.2,
+        "dx": 4.4,
+        "dy": 8.9,
+        "dz": 3.0
+      }
+    },
+    {
+      "name": "D3_TaperPin_M2_PreloadCheck",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 57.2422,
+      "faces": 34,
+      "edges": 72,
+      "bbox": {
+        "xmin": 97.8,
+        "xmax": 102.2,
+        "ymin": -3.9,
+        "ymax": 5.0,
+        "zmin": 21.0,
+        "zmax": 24.0,
+        "dx": 4.4,
+        "dy": 8.9,
+        "dz": 3.0
+      }
+    },
+    {
+      "name": "D2_Base_Asm_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3851.2461,
+      "faces": 172,
+      "edges": 463,
+      "bbox": {
+        "xmin": 37.0,
+        "xmax": 63.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "D3_Base_Asm_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 4093.5667,
+      "faces": 208,
+      "edges": 565,
+      "bbox": {
+        "xmin": 87.0,
+        "xmax": 113.0,
+        "ymin": -18.0,
+        "ymax": 5.35,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 26.0,
+        "dy": 23.35,
+        "dz": 15.0
+      }
+    },
+    {
+      "name": "S1_Plug_In_Gauge_285_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 69.4214,
+      "faces": 47,
+      "edges": 124,
+      "bbox": {
+        "xmin": 5.2,
+        "xmax": 10.8,
+        "ymin": 2.7,
+        "ymax": 8.3,
+        "zmin": -4.1,
+        "zmax": 3.7,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.8
+      }
+    },
+    {
+      "name": "S2_Plug_In_Gauge_295_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 68.0181,
+      "faces": 63,
+      "edges": 169,
+      "bbox": {
+        "xmin": 17.2,
+        "xmax": 22.8,
+        "ymin": 2.7,
+        "ymax": 8.3,
+        "zmin": -4.1,
+        "zmax": 3.7,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.8
+      }
+    },
+    {
+      "name": "S3_Plug_In_Gauge_305_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 64.8916,
+      "faces": 10,
+      "edges": 14,
+      "bbox": {
+        "xmin": 29.2,
+        "xmax": 34.8,
+        "ymin": 2.7,
+        "ymax": 8.3,
+        "zmin": -3.8,
+        "zmax": 3.7,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.5
+      }
+    },
+    {
+      "name": "S2_Plug_In_285_Check",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 68.0181,
+      "faces": 63,
+      "edges": 169,
+      "bbox": {
+        "xmin": 5.2,
+        "xmax": 10.8,
+        "ymin": 2.7,
+        "ymax": 8.3,
+        "zmin": -4.1,
+        "zmax": 3.7,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.8
+      }
+    },
+    {
+      "name": "S3_Plug3_In_285_Check",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 66.2833,
+      "faces": 12,
+      "edges": 17,
+      "bbox": {
+        "xmin": 5.2,
+        "xmax": 10.8,
+        "ymin": 2.7,
+        "ymax": 8.3,
+        "zmin": -3.8,
+        "zmax": 3.7,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.5
+      }
+    },
+    {
+      "name": "S1_Bar_Verify",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1930.0296,
+      "faces": 202,
+      "edges": 496,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 44.0,
+        "ymin": 40.0,
+        "ymax": 54.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 44.0,
+        "dy": 14.0,
+        "dz": 8.4
+      }
+    },
+    {
+      "name": "S1_Standoff3_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 396.6429,
+      "faces": 46,
+      "edges": 102,
+      "bbox": {
+        "xmin": 33.0,
+        "xmax": 39.0,
+        "ymin": 44.8,
+        "ymax": 50.8,
+        "zmin": 4.1,
+        "zmax": 24.9,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S1_Plug_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 69.4214,
+      "faces": 47,
+      "edges": 124,
+      "bbox": {
+        "xmin": 33.2,
+        "xmax": 38.8,
+        "ymin": 45.0,
+        "ymax": 50.6,
+        "zmin": 20.6,
+        "zmax": 28.4,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.8
+      }
+    },
+    {
+      "name": "S2_Bar_Verify",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1907.4119,
+      "faces": 225,
+      "edges": 624,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 44.0,
+        "ymin": 65.0,
+        "ymax": 79.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 44.0,
+        "dy": 14.0,
+        "dz": 8.4
+      }
+    },
+    {
+      "name": "S2_Standoff3_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 390.767,
+      "faces": 59,
+      "edges": 159,
+      "bbox": {
+        "xmin": 33.0,
+        "xmax": 39.0,
+        "ymin": 69.8,
+        "ymax": 75.8,
+        "zmin": 4.1,
+        "zmax": 24.9,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S2_Plug_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 68.0181,
+      "faces": 63,
+      "edges": 169,
+      "bbox": {
+        "xmin": 33.2,
+        "xmax": 38.8,
+        "ymin": 70.0,
+        "ymax": 75.6,
+        "zmin": 20.6,
+        "zmax": 28.4,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.8
+      }
+    },
+    {
+      "name": "S3_Bar_Verify",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1312.3816,
+      "faces": 109,
+      "edges": 293,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 30.0,
+        "ymin": 90.0,
+        "ymax": 104.0,
+        "zmin": 0.0,
+        "zmax": 8.4,
+        "dx": 30.0,
+        "dy": 14.0,
+        "dz": 8.4
+      }
+    },
+    {
+      "name": "S3_Standoff_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 417.7322,
+      "faces": 13,
+      "edges": 20,
+      "bbox": {
+        "xmin": 5.0,
+        "xmax": 11.0,
+        "ymin": 94.8,
+        "ymax": 100.8,
+        "zmin": 4.1,
+        "zmax": 24.9,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 20.8
+      }
+    },
+    {
+      "name": "S3_Plug2_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 64.8916,
+      "faces": 10,
+      "edges": 14,
+      "bbox": {
+        "xmin": 5.2,
+        "xmax": 10.8,
+        "ymin": 95.0,
+        "ymax": 100.6,
+        "zmin": 20.9,
+        "zmax": 28.4,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.5
+      }
+    }
+  ]
+}

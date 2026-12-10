@@ -6,7 +6,7 @@ Standalone library of quick-printing, 100% support-free calibration coupons for 
 
 ## Included Test Prints (`stl/` + `step/`)
 
-All 11 printable plates rest flat at `Z = 0.00 mm` with zero supports required and ship as paired `stl/<name>.stl` (`0.08 mm` mesh) and `step/<name>.step` (exact B-Rep, mm) files alongside the AP214 `Enclosure_Test_Prints_Assembly.step` reference:
+All **50 printable parts** across the baseline suite (`11` plates), Rev 2 Tolerance-Resilient Mechanism Benchmark Suite (`32` parts, Section 5), and Rev 3 Locked Confirmation Plate (`7` parts, Section 6) rest flat at `Z = 0.00 mm` with zero supports required and ship as paired `stl/<name>.stl` (`0.08 mm` mesh) and `step/<name>.step` (exact B-Rep, mm) files (baseline table below lists the 11 original calibration plates; Sections 5 & 6 cover the 39 new mechanism/confirmation parts):
 
 | Part Stem (`stl/<name>.stl` + `step/<name>.step`) | Dimensions (mm) | Material | Purpose & Features Tested |
 | :--- | :--- | :--- | :--- |
@@ -26,7 +26,9 @@ All 11 printable plates rest flat at `Z = 0.00 mm` with zero supports required a
 
 ## Print-Verified Golden Tolerances (Locked Across Enclosures)
 
-Physical print testing on a `0.40 mm` FDM nozzle locked the **PLA-HW** production profile (`2026-12-04`, default `material_profile="pla_hw"` in `enclosure_primitives.py`). **Engineering Polymers (PETG / ABS / ASA — `material_profile="engineering_polymer"`) remain untested / pending fit-test**, so all multi-diameter sweep coupons in this repository are preserved intact for future filament calibration.
+Physical print testing on a `0.40 mm` FDM nozzle locked the legacy **PLA-HW** profile (`2026-12-04`, default `material_profile="pla_hw"` in `enclosure_primitives.py`).
+
+> **2026-12-10 Locked Rev 3 Cross-Polymer Standard (`material_profile="rev3_universal"`):** Empirically selected from Section 5 PLA evaluation to replace tight straight-pin friction fits across PLA-HW and engineering polymers — **D1 Flat-Printed Bayonet Cam Lock** (`5.60 mm` locked neck, `11.40 ↔ 7.64 mm` slope-matched key with `0.35 mm` bed chamfers) + **Hardened S2 3-Jaw Compliant Collet** (`Ø2.45 mm` throat, `0.60 × 4.80 mm` slots with `Ø1.10 mm` relief holes, `Ø3.45 × 0.50` funnel, `0.35 mm` outer chamfer) with universal **`Ø2.20 / Ø2.45 mm` beaded pin** (`≤ Ø2.48 mm` M2.5 PCB pass-through ceiling). Ready for SUNLU ASA confirmation via Section 6 (`Coupon_D1_S2_Final_SUNLU_ASA.3mf`) before rolling out to enclosure repos.
 
 | Interface | PLA-HW Locked Winner (`2026-12-04`) | Engineering Polymer (Pending) | Nominal Clearance / Notes |
 | :--- | :--- | :--- | :--- |
@@ -136,6 +138,85 @@ Tests horizontal blind-socket retention inside canonical Polo-Home sliding dovet
 
 ---
 
+## 5. Tolerance-Resilient Retention Mechanism Benchmark Suite (Rev 2)
+
+[![Mechanism Plate 1](renders/render_08_mech_plate1_dovetails.png)](renders/render_08_mech_plate1_dovetails.png)
+[![Mechanism Plate 2](renders/render_09_mech_plate2_standoffs.png)](renders/render_09_mech_plate2_standoffs.png)
+
+Standalone cross-polymer side-by-side benchmark (`build_mechanism_eval_plates.py` → `Mechanism_Eval_Suite.FCStd`, `Mechanism_Eval_Suite_Assembly.step`, and **32 paired `stl/` + `step/` parts**, updated to **Rev 2** on `2026-12-10` from Generic PLA Print #1 caliper post-mortem) to replace fragile straight friction pins across both **PLA-HW** and **SUNLU ASA** (and future PETG/ABS prints):
+
+- **Critical M2.5 PCB Pass-Through Rule (All S1 / S2 / S3 Pins):** Physical testing confirmed prior `Ø2.60 mm` pins fail to pass cleanly through `Ø2.75 mm` Raspberry Pi / HAT holes. All standoff and locking-plug pins cap the nominal PCB shaft at **`Ø2.40 mm`** (`≤ Ø2.45 mm` max bead on S2) with a **`0.00 mm` clean shoulder step** (`≤ Ø2.48 mm`) and `5.80 mm` shaft length (`1.60 mm` PCB pass-through + `4.20 mm` blind engagement inside `6.00 mm` bores).
+- **Mandatory Pre-Export B-Rep Self-Check Assertions:** Every build runs automated B-Rep assertions in `build_mechanism_eval_plates.py` before exporting STLs: wing slot width (`12.00 ± 0.02 mm` floor / `8.00 ± 0.02 mm` mouth across all 6 blocks), key-to-wing flank clearance (`0.0000 mm³` collision, `distToShape ≥ 0.16 mm`), `D1` 3-state bayonet kinematics (`0°` insertion `≥ 0.20 mm`, `0°` head positive stop `≥ 0.35 mm/end`, `90°` deadbolt `≥ 0.65 mm/ear`), and real `Ø2.75 mm` M2.5 FR-4 hole pass-through (`0.0000 mm³` collision, `≥ 0.14 mm` radial clearance).
+
+### Rev 2 Specification & Dimension Table
+
+| Station | Part / Feature | Rev 2 Nominal Geometry (mm) | Notes / Print #1 Fix Applied |
+| :--- | :--- | :--- | :--- |
+| **Plate 1 Wing Blocks** | `D1/D2/D3_Wing_Base`, `_Wing_Lid` | `12.00 ↔ 8.00` track (`dx = 5.0`), `0.40 × 45°` mouth bevel | Built via `enclosure_primitives.make_dovetail_wing`; front-face `D1/D2/D3` embossed cheek labels |
+| **Plate 1 Keys** | `D1`, `D2a`, `D2b`, `D3` Keys | **`11.40 ↔ 7.64`** (`4.70` thick, `0.4000` slope), `0.35 × 45°` bed chamfers | Uniform `0.167 mm` perpendicular flank clearance (`≥ 0.18 mm/flank` X); zero Textured PEI elephant's foot |
+| **D1 — Bayonet Cam** ([section](renders/render_10_mech_d1_bayonet_section.png)) | `D1_Key`, `D1_Wing_*`, `D1_CamPin_N1..N3` | **`2.50 × 4.30` (`R = 0.50`)** keyhole + `45°` wall peak, **`Ø5.70 × 1.60`** counterbore, `Ø5.40 × 2.00` teardrop rear cavity + `+0.35` cam ramps; **`1.60` flat pin** (`0.25` bed chamfer), **`5.00` head**, `1.50 × 1.60` shaft, **`3.80` T-lug**, `5.10 / 5.35 / 5.60` necks (`1–3` dots) | Eliminates Rev 1 stadium corner crash; adds `+0.35 mm/end` positive head stop & `0.65 mm/ear` deadbolt lock |
+| **D2 — Spring Latch** ([section](renders/render_11_mech_d2_spring_latch_section.png)) | `D2a_Key_SoftDetent`, `D2b_Key_PositiveLock`, `D2_Wing_*` | **Flush `27.58 mm` key** (no T-handle), face-down `7.64` face, **`1.20 mm` beam** (`3.20 × 14.0`, `1.00` U-kerf), **`45°`-gusseted back ramp** → `1.10` nib (`45°` vs `80°` + seesaw push pad), `4.00 × 3.50 × 1.20` wall pocket | Lower PLA insertion force & stronger gusset transition; flush top matches split couplers |
+| **D3 — 4.5° Taper Pin** ([section](renders/render_14_mech_d3_s3_taper_section.png)) | `D3_Key`, `D3_TaperPin_M1..M3`, `D3_Wing_*` | **`Ø3.45` key bore**, `4.80 × 8.00 × 2.00` pocket, `4.5°` `Ø3.10 → Ø2.40` teardrop wall bore; **`Ø2.90 → Ø2.25` pin** (`-0.10 / 0.00 / +0.10`, `1–3` dots, `4.40 × 3.00 × 1.60` head) | Widened key bore + `-0.15 mm` horizontal-bore shrinkage pre-compensation |
+| **PCB M2.5 Gauge** | `PCB_M25_Hole_Gauge` | `40 × 16 × 1.50` strip with **`Ø2.85 / Ø2.95 / Ø3.05`** holes | Compensated for vertical small-bore shrinkage (+ verify on real `Ø2.75 mm` RPi PCB) |
+| **S1 — Trilobular 3-Rib** ([section](renders/render_12_mech_s1_trilobular_section.png)) | `S1_Base_Bar`, `S1_Standoff_1..3`, `S1_Plug` | `Ø3.20` bore, 3 `120°` ribs at **`Ø2.30 / Ø2.40 / Ø2.50` inscribed** (`1.20` root → `0.60` rounded crest, `45°` bevel); `Ø2.40 → Ø2.10 → Ø1.30` taper pin (`5.80` L, `0.00` step) | Shifted `+0.15 mm` wider for vertical small-bore shrinkage; crest burnish absorbs drift |
+| **S2 — 3-Jaw Collet** ([section](renders/render_13_mech_s2_collet_section.png)) | `S2_Base_Bar`, `S2_Standoff_1..3`, `S2_Plug` | `0.70 × 4.50` slots + `Ø0.90` teardrop relief holes, **`Ø2.35 / Ø2.45 / Ø2.55` throats** with **`45°` cones both sides**, `Ø2.65` cavity; `Ø2.20` core / `Ø2.45` bead pin (`5.80` L) | Shifted `+0.15 mm` wider + zero internal overhangs prevents Z-layer petal cracking in PLA |
+| **S3 — Stepped + Taper** ([section](renders/render_14_mech_d3_s3_taper_section.png)) | `S3_Base_Bar`, `S3_Standoff`, `S3_Plug_1..3` | `Ø3.00` loose base bore, `Ø2.40 → Ø2.00` standoff pin; **`4.0°` `Ø2.60 → Ø2.00` top socket** + **`Ø2.25 / Ø2.35 / Ø2.45` top OD** taper plugs (`1–3` dots) | Shifted `+0.15 mm` socket + tuned plugs so cap seats flush without lifting `+1.8 mm` proud |
+
+### Dual Bambu Studio X1C `.3mf` Projects & Physical Evaluation Checklist
+Generated via `build_mechanism_eval_3mf.py` (`256 × 256 mm` Textured PEI, `0.40 mm` nozzle, `0.20 mm` layer height, Arachne, `0.60 mm` Spiral Lift Z-hop, slow Z-range modifiers on vertical pins/standoffs):
+- **`Mechanism_Eval_Plate_PLA_Test.3mf`:** Standard **PLA-HW** X1C profile (`210 / 205 °C` nozzle, `55 °C` bed, `100%` part fan, `50 / 45%` Aux fan; Plate 1 ~`27.3 g` / ~`54 min`, Plate 2 ~`9.8 g` / ~`28 min`).
+- **`Mechanism_Eval_Plate_Engineering_ASA.3mf`:** **2026-12-08 SUNLU ASA** baseline (`262 °C` nozzle, `100 °C` bed, `0%` Aux fan, `10–20%` part fan, `14 mm³/s` max volumetric speed, `5.0 / 8.0 mm` outer brims; Plate 1 ~`23.9 g` / ~`62 min`, Plate 2 ~`8.8 g` / ~`32 min`). **Printer prep:** dry SUNLU ASA 8–12 h at `70 °C` (`≤ 20% RH`), heatsoak `100 °C` bed for 15–20 min (~`45–50 °C` chamber), and allow natural cooldown `< 45 °C` before flexing parts off PEI.
+- **Physical Scoring Order:**
+  1. Drop every `S1` / `S2` / `S3` pin through **`PCB_M25_Hole_Gauge` (`Ø2.85 / 2.95 / 3.05 mm`)** and a real `Ø2.75 mm` Raspberry Pi FR-4 PCB — confirm effortless drop-through and flush shoulder seating.
+  2. Assemble each standoff stack (`#1–#3`) with a `1.5–1.6 mm` PCB / gauge and score insertion smoothness, axial pull-out grip, and cracking (especially `S2` petals in PLA vs ASA).
+  3. Slide each dovetail key (`D1`, `D2a`, `D2b`, `D3`) onto its Base+Lid wing block, test axial pull-out locking on `D1` (`N1–N3` `0°` drop-in, positive head stop, `90°` quarter-turn feel), `D2a` tool-free detent vs `D2b` push-release pad, and `D3` (`M1–M3` flush seating), and inspect flushness for dual split couplers.
+
+```bash
+python scripts/freecad_runner.py run --script build_mechanism_eval_plates.py
+python scripts/freecad_runner.py run --script scripts/verify_enclosure.py -- check \
+  --fcstd Mechanism_Eval_Suite.FCStd --pairs-json verify_mech_pairs.json \
+  --min-clearance-json verify_mech_clearance.json --stl-dir stl --step-dir step \
+  --output verification_report_mechanism_eval.json
+python scripts/freecad_runner.py run --script render_mechanism_eval.py
+python build_mechanism_eval_3mf.py
+```
+
+---
+
+## 6. Locked Rev 3 Confirmation Plate (`D1` Bayonet Cam + `Hardened S2` Collet)
+
+[![Rev 3 D1 + Hardened S2 Plate](renders/render_15_d1_s2_final_plate.png)](renders/render_15_d1_s2_final_plate.png)
+[![Hardened S2 Collet Cross-Section](renders/render_16_hardened_s2_collet_section.png)](renders/render_16_hardened_s2_collet_section.png)
+[![Rev 3 D1 Bayonet Cross-Section](renders/render_17_d1_bayonet_final_section.png)](renders/render_17_d1_bayonet_final_section.png)
+
+Compact ~30-minute confirmation plate (`build_d1_s2_final_coupon.py` → `Coupon_D1_S2_Final_Standard.FCStd`, `Coupon_D1_S2_Final_Standard_Assembly.step`, and **7 paired `stl/` + `step/` parts**) validating the locked **2026-12-10 Rev 3 Cross-Polymer Standard** (`D1` Bayonet Cam + `Hardened S2` 3-Jaw Compliant Collet directly from `enclosure_primitives.py`) across both **PLA-HW** and **SUNLU ASA** before migrating full enclosure repositories:
+
+| Part Stem (`stl/` + `step/`) | BBox (`dx × dy × dz` mm) | `.3mf` Qty | Locked Rev 3 Geometry & Purpose |
+| :--- | :--- | :---: | :--- |
+| `Final_D1_Wing_Base` | `26.0 × 23.35 × 15.0` | `1×` | Upright mini-Base (`12.00 ↔ 8.00 mm` track via `make_dovetail_wing(..., mouth_bevel=0.40)`) + `45°` corbel D1 bayonet socket (`Ø5.40` teardrop turn cavity, `2.50 × 4.30` `R=0.50` keyhole, `+0.35` cam ramps) |
+| `Final_D1_Wing_Lid` | `26.0 × 23.35 × 15.0` | `1×` | Roof-down mini-Lid (`ZMin = 0.00 mm`) completing the 2-piece axial pull-out split block |
+| `Final_D1_Key` | `11.2 × 27.58 × 4.7` | `1×` | Flat-printed `11.40 ↔ 7.64 mm` nominal slope-matched key (`0.35 mm × 45°` bed-edge chamfers, `Ø5.70 × 1.60` counterbore, `2.50 × 4.30` keyholes) |
+| `Final_D1_CamPin` | `5.0 × 8.7 × 1.6` | `4×` | Flat-printed `1.60 mm` bayonet cam pin (`N3 = 5.60 mm` locked neck, `5.00 mm` bar head, `3.80 mm` T-lug, `0.25 mm` bed chamfers; 2 active + 2 spares) |
+| `Final_S2_Base_2Post` | `65.0 × 14.0 × 8.4` | `1×` | Dual `Ø6.40 mm` Hardened S2 pedestal bar at exact **`49.00 mm` Raspberry Pi M2.5 hole pitch** (allows real RPi / HAT PCB drop-test across both posts simultaneously) |
+| `Final_S2_Standoff_15mm` | `6.0 × 6.0 × 20.8` | `4×` | Socket-down `15.00 mm` Hardened S2 collet (`0.60 × 4.80 mm` slots, `Ø1.10 mm` relief holes, `Ø3.45 × 0.50` funnel, `0.35 mm` outer chamfer, `Ø2.45` throat, `Ø2.75` cavity) + universal **`Ø2.20 / Ø2.45 mm` beaded pin** |
+| `Final_S2_Locking_Plug` | `5.6 × 5.6 × 7.8` | `4×` | Cap-down `Ø5.60 × 2.00 mm` top locking plug + universal **`Ø2.20 / Ø2.45 mm` beaded pin** (`0.00 mm` shoulder step, `1.20 mm` conical tip `Ø2.20 → Ø1.30`) |
+
+### Dual Single-Plate `.3mf` Projects (`build_d1_s2_final_3mf.py`)
+- **`Coupon_D1_S2_Final_PLA.3mf`:** Single-plate X1C **PLA-HW** confirmation (`16` instances, ~`13.3 g` / ~`29.9 min`; `8 mm` outer brims @ `0.10 mm` gap on standoffs/plugs, slow `Z` height-range modifiers, `0.60 mm` Spiral Z-hop, Arachne).
+- **`Coupon_D1_S2_Final_SUNLU_ASA.3mf`:** Single-plate X1C **SUNLU ASA** confirmation (`16` instances, ~`11.8 g` / ~`34.0 min`; `262 °C` nozzle, `100 °C` bed, `0%` Aux fan, `10%` part fan, `14 mm³/s` max volumetric speed, `5 mm` / `8 mm` outer brims @ `0.10 mm` gap).
+
+```bash
+python scripts/freecad_runner.py run --script build_d1_s2_final_coupon.py
+python scripts/freecad_runner.py run --script scripts/verify_enclosure.py -- check \
+  --fcstd Coupon_D1_S2_Final_Standard.FCStd --pairs-json verify_final_d1_s2_pairs.json \
+  --min-clearance-json verify_final_d1_s2_clearance.json --stl-dir stl --step-dir step \
+  --output verification_report_d1_s2_final.json
+python scripts/freecad_runner.py run --script render_d1_s2_final.py
+python build_d1_s2_final_3mf.py
+```
+
+---
+
 ## Verification Summary (`verification_report.json`)
 
 Verified via `verify_enclosure.py check` after the final build:
@@ -144,7 +225,11 @@ Verified via `verify_enclosure.py check` after the final build:
 - **Bed-Adhesion Flatness:** All 11 printable `.stl` models rest flush at `ZMin = 0.0000 mm`
 - **Minimum Clearances:** Bay 1 & Bay 2 docked feet `0.0200 mm` (`≥ 0.02 mm`); Bay 3 docked feet `0.1200 mm` (`≥ 0.02 mm`); M4 thumbscrew shanks/heads `0.1500 mm` (`≥ 0.14 mm`); 8 docked male dovetail stubs (`11.20–11.90 mm`) `0.2600 / 0.2228 / 0.1857 / 0.1578 / 0.1300 / 0.1000 / 0.0557 / 0.0093 mm` (`≥ 0.25 / 0.21 / 0.18 / 0.15 / 0.12 / 0.095 / 0.05 / 0.008 mm`); 3 docked flush keys vs socket block `0.0200 mm` (`≥ 0.02 mm`); 3 docked flush pins (`Ø2.30 / 2.50 / 2.70 mm`) vs socket block `0.2500 mm` (`≥ 0.24 mm`) and vs key pocket floor `0.0200 mm` (`≥ 0.015 mm`)
 - **Floor Skin Integrity:** `0.0000 mm³` missing above Bay 2 (`Z = 1.52..2.40 mm`, `r = 4.00 mm`) and Bay 3 (`Z = 1.42..2.40 mm`, `r = 4.00 mm`) of `Feet_Pocket_Test_Block`
-- **STL ↔ STEP Parity:** `11/11` paired `stl/` + `step/` files (`isValid() = true`, `Volume > 0`, bounding-box delta `≤ 0.05 mm` across all plates)
+- **STL ↔ STEP Parity:** `11/11` baseline plates (`isValid() = true`, `Volume > 0`, bounding-box delta `≤ 0.05 mm`).
+
+### Mechanism Eval (`verification_report_mechanism_eval.json`) & Rev 3 Confirmation (`verification_report_d1_s2_final.json`)
+- **Rev 2 Mechanism Eval Suite:** `0` manifold errors, `0` unintended collisions across `29` verified docked pairs, `0` clearance errors (`14/14` min-clearance checks passed), `43/43` STL ↔ STEP parity passed (`≤ 0.05 mm`), plus `16/16` pre-export B-Rep assertions (`WingSlot`, `KeyWing`, `D1` 3-state kinematics, and real `Ø2.75 mm` M2.5 PCB drop-through).
+- **Rev 3 Locked Confirmation Plate:** `0` manifold errors, `0` unintended collisions across `19` verified docked pairs, `0` flatness errors, `0` clearance errors, `0` conical-feature errors, **`50/50` STL ↔ STEP parity passed** (`≤ 0.0018 mm` delta across the 7 `Final_*` parts), plus `9/9` pre-export B-Rep assertions across `1.60 mm` and `1.40 mm` M2.5 PCBs at both `49.00 mm` RPi pitch pedestals.
 
 ## Regenerate, Verify & Render
 
